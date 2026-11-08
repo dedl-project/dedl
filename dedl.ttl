@@ -14,6 +14,7 @@
 @prefix jsonschema: <https://www.w3.org/2019/wot/json-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @base <https://w3id.org/dedl#> .
 
 <https://w3id.org/dedl> rdf:type owl:Ontology ;
@@ -27,7 +28,10 @@
                          dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
                          dcterms:modified "2026-11-08"^^xsd:date ;
                          dcterms:publisher <https://www.mmi.rwth-aachen.de/> ;
+                         dcterms:source <https://doi.org/10.1007/978-3-032-32026-1_7> ;
                          dcterms:title "Data Ecosystem Description Language Ontology (DEDL-O)"@en ;
+                         bibo:doi "10.5281/zenodo.24052637" ;
+                         bibo:status "Released"@en ;
                          vann:preferredNamespacePrefix "dedl" ;
                          vann:preferredNamespaceUri "https://w3id.org/dedl#" ;
                          rdfs:label "DEDL-O"@en ;
@@ -86,8 +90,20 @@ dcterms:modified rdf:type owl:AnnotationProperty .
 dcterms:publisher rdf:type owl:AnnotationProperty .
 
 
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+
 ###  http://purl.org/dc/terms/title
 dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/doi
+bibo:doi rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+bibo:status rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/vocab/vann/preferredNamespacePrefix
