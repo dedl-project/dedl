@@ -211,8 +211,7 @@ dedl:composedOf rdf:type owl:ObjectProperty ;
 ###  https://w3id.org/dedl#correspondsToDataProperty
 dedl:correspondsToDataProperty rdf:type owl:ObjectProperty ;
                                rdfs:domain BBO:DataResource ;
-                               rdfs:range rdf:Property ;
-                               rdfs:comment "Associates a BBO:DataResource with an expected Property in another vocabulary (e.g. schema:legalName)."@en ;
+                               rdfs:comment "Associates a BBO:DataResource with an expected property in another vocabulary (e.g. schema:legalName). The value is the IRI of that property; no range is stated, because rdf:Property cannot be used as a class in OWL 2 DL."@en ;
                                rdfs:label "correspondsToDataProperty"@en .
 
 
@@ -609,10 +608,6 @@ dedl:valueTemplate rdf:type owl:DatatypeProperty ;
 #################################################################
 #    Classes
 #################################################################
-
-###  http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
-rdf:Property rdf:type owl:Class .
-
 
 ###  https://schema.org/EntryPoint
 schema:EntryPoint rdf:type owl:Class .
