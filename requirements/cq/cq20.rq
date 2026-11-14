@@ -1,0 +1,19 @@
+# CQ20 (Medium; UC2, case study)
+# Which parameter values must be transformed before sending, e.g. base64url-encoded?
+# Answer: pairs (field, encoding)
+# Parameter: none.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?EP ?field ?encoding WHERE {
+  ?parameter dedl:valueEncoding ?encoding .
+  OPTIONAL { ?EP dedl:httpParameter ?parameter }
+  OPTIONAL { ?parameter dedl:parameterName ?name }
+  BIND(COALESCE(?name, STR(?parameter)) AS ?field)
+}
+ORDER BY ?EP ?field

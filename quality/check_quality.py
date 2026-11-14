@@ -1,9 +1,11 @@
-"""Quality checks for DEDL-O with OOPS! and FOOPS!.
+"""Quality checks for DEDL-O with OOPS!, FOOPS! and ROBOT (HermiT).
 
 Usage:
-    python quality/check_quality.py            # both checks
+    python quality/check_quality.py            # all checks
     python quality/check_quality.py --oops     # only OOPS!
     python quality/check_quality.py --foops    # only FOOPS!
+    python quality/check_quality.py --robot    # only ROBOT: OWL 2 DL profile and HermiT
+    python quality/check_quality.py --robot --with description.jsonld
     python quality/check_quality.py --release  # keep results for a release
     python quality/check_quality.py --ontology other.ttl
 
@@ -15,6 +17,14 @@ FOOPS! (FAIR assessment, https://foops.linkeddata.es) needs the published
 ontology, so it assesses https://w3id.org/dedl, i.e. the version that is
 online, not the local file.
 
+ROBOT (http://robot.obolibrary.org) checks the local file offline: whether it
+lies in the OWL 2 DL profile, and whether HermiT finds it consistent and every
+class satisfiable. With --with, each description given is checked together
+with the ontology. ROBOT is not part of the repository: download robot.jar
+of version ROBOT_VERSION into quality/tools/robot-<version>/ (git-ignored)
+or point the variable ROBOT_JAR to it. It needs Java 11 or later; the script
+uses JAVA_HOME if it is set, otherwise java from the PATH.
+
 Normal runs write raw answers and a Markdown summary to quality/results/
 (git-ignored), named by date and ontology version. With --release they go to
 quality/releases/v<version>/ instead; that folder is committed once per
@@ -22,15 +32,19 @@ release, so the numbers reported for a version stay on record even when the
 services change. Run --release right after publishing, so that FOOPS! sees
 the same version as the local file.
 
-Requires rdflib.
+Requires rdflib; ROBOT additionally Java.
 """
 import argparse
 import json
+import os
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -46,6 +60,9 @@ FOOPS_URL = "https://foops.linkeddata.es/assessOntology"
 OOPS_NS = {"o": "http://www.oeg-upm.net/oops"}
 TIMEOUT = 300
 ATTEMPTS = 3  # both services are occasionally slow or return 503
+ROBOT_VERSION = "1.9.11"
+ROBOT_URL = f"https://github.com/ontodev/robot/releases/download/v{ROBOT_VERSION}/robot.jar"
+ROBOT_JAR = Path(os.environ.get("ROBOT_JAR") or Path(__file__).resolve().parent / "tools" / f"robot-{ROBOT_VERSION}" / "robot.jar")
 
 
 def post(url: str, body: bytes, content_type: str) -> bytes:
@@ -139,14 +156,65 @@ def run_foops(out) -> list[str]:
     return lines
 
 
+def robot(*arguments: str) -> subprocess.CompletedProcess:
+    if not ROBOT_JAR.is_file():
+        raise SystemExit(f"ROBOT not found at {ROBOT_JAR}; download {ROBOT_URL} there or set ROBOT_JAR")
+    java_home = os.environ.get("JAVA_HOME")
+    java = str(Path(java_home) / "bin" / "java") if java_home else "java"
+    return subprocess.run([java, "-jar", str(ROBOT_JAR), *arguments], capture_output=True, text=True)
+
+
+def hermit_version() -> str:
+    with zipfile.ZipFile(ROBOT_JAR) as jar:
+        pom = jar.read("META-INF/maven/net.sourceforge.owlapi/org.semanticweb.hermit/pom.properties").decode()
+    return next(line.split("=", 1)[1] for line in pom.splitlines() if line.startswith("version="))
+
+
+def first_error(result: subprocess.CompletedProcess) -> str:
+    lines = [line for line in (result.stdout + result.stderr).splitlines() if line.strip()]
+    errors = [line.split(" - ", 1)[-1] for line in lines if "ERROR" in line]
+    return (errors or lines or [f"exit code {result.returncode}"])[0]
+
+
+def run_robot(ontology: Path, descriptions: list[Path], out) -> list[str]:
+    version = robot("--version").stdout.strip()
+    lines = ["## ROBOT", "", f"Checked: local `{ontology.name}` with {version} and HermiT {hermit_version()}", ""]
+
+    profile = out("robot_profile.txt")
+    robot("validate-profile", "--profile", "DL", "--input", str(ontology), "--output", str(profile))
+    report = profile.read_text(encoding="utf-8").splitlines() if profile.exists() else ["no report written"]
+    violations = [line for line in report[1:] if line.strip()]
+    lines.append("OWL 2 DL profile: " + ("**in profile**" if not violations else f"**not in profile**, {len(violations)} violation(s):"))
+    lines += [f"- {line}" for line in violations[:10]]
+
+    lines += ["", "| Checked with HermiT | Result |", "|---|---|"]
+    with tempfile.TemporaryDirectory() as tmp:
+        targets = [(ontology.name, [ontology])]
+        for description in descriptions:
+            # ROBOT reads Turtle more reliably than JSON-LD, so descriptions are converted first
+            converted = Path(tmp) / f"{description.stem}.ttl"
+            Graph().parse(description).serialize(converted, format="turtle")
+            targets.append((f"{ontology.name} + {description.name}", [ontology, converted]))
+        for label, files in targets:
+            inputs = [argument for f in files for argument in ("--input", str(f))]
+            result = robot("merge", *inputs, "reason", "--reasoner", "HermiT", "--output", str(Path(tmp) / "reasoned.ttl"))
+            # reason fails on an inconsistent ontology and on unsatisfiable classes
+            verdict = "consistent, no unsatisfiable classes" if result.returncode == 0 else first_error(result)
+            lines.append(f"| {label} | {verdict} |")
+    return lines
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--oops", action="store_true", help="only run OOPS!")
     parser.add_argument("--foops", action="store_true", help="only run FOOPS!")
+    parser.add_argument("--robot", action="store_true", help="only run ROBOT (OWL 2 DL profile, HermiT)")
+    parser.add_argument("--with", dest="descriptions", type=Path, nargs="+", default=[],
+                        help="descriptions to check with HermiT together with the ontology")
     parser.add_argument("--release", action="store_true", help="write to quality/releases/v<version>/")
-    parser.add_argument("--ontology", type=Path, default=ONTOLOGY_FILE, help="ontology file for OOPS! (default: dedl.ttl)")
+    parser.add_argument("--ontology", type=Path, default=ONTOLOGY_FILE, help="ontology file for OOPS! and ROBOT (default: dedl.ttl)")
     args = parser.parse_args()
-    both = not args.oops and not args.foops
+    every = not args.oops and not args.foops and not args.robot
 
     version = local_version(args.ontology)
     today = date.today().isoformat()
@@ -160,10 +228,12 @@ def main() -> int:
         return folder / f"{prefix}{name}"
 
     report = ["# Quality checks for DEDL-O", "", f"Date: {today} · version of the checked file: {version}", ""]
-    if args.oops or both:
+    if args.oops or every:
         report += run_oops(args.ontology, out) + [""]
-    if args.foops or both:
+    if args.foops or every:
         report += run_foops(out) + [""]
+    if args.robot or every:
+        report += run_robot(args.ontology, args.descriptions, out) + [""]
     summary = out("summary.md")
     summary.write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report))

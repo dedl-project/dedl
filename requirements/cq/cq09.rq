@@ -1,0 +1,28 @@
+# CQ9 (High; UC1, R4b, R16, case study)
+# How does a service task authenticate when it calls endpoint EP: is authentication required, which scheme, and which data produced earlier carries the credential?
+# Answer: per call: required yes/no, scheme (e.g. Bearer), data that carries the credential
+# Parameter: ?EP is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+
+# The credential is the value sent in the Authorization header (HTTP) or in the
+# fields client_id and client_secret of the request body (OAuth 2.0, RFC 6749).
+SELECT DISTINCT ?P ?ST ?EP ?required ?scheme ?credential WHERE {
+  ?P BBO:has_flowElements ?ST .
+  ?ST dedl:invokesEndpoint ?EP .
+  OPTIONAL { ?EP dedl:authenticationRequired ?required }
+  OPTIONAL { ?EP dedl:authenticationScheme ?scheme }
+  OPTIONAL {
+    ?ST dedl:mapsInput ?mapping .
+    ?mapping dedl:target ?target ;
+             dedl:source ?credential .
+    { ?target dedl:parameterName ?name . FILTER(LCASE(STR(?name)) = "authorization") }
+    UNION
+    { ?target js:propertyName ?name . FILTER(STR(?name) IN ("client_id", "client_secret")) }
+  }
+}
+ORDER BY ?P ?ST

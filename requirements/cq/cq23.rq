@@ -1,0 +1,16 @@
+# CQ23 (Medium; UC3, UC6)
+# From which container image is each technical element deployed?
+# Answer: pairs (technical element, container image)
+# Parameter: none.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?T ?image WHERE {
+  ?T dedl:containerImage ?image .
+}
+ORDER BY ?T

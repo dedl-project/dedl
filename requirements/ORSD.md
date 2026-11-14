@@ -76,7 +76,7 @@ Decision makers, researchers and learners benefit indirectly, through analyses a
 | NF4 | The ontology is published under an open licence. | met: CC BY 4.0 |
 | NF5 | Existing vocabularies are reused where they fit (BBO, schema.org, WoT, DCAT, Dublin Core) instead of minting new terms. | met |
 | NF6 | The ontology has no critical pitfalls in OOPS! and is FAIR according to FOOPS!. | met: no critical pitfalls, FOOPS! 0.89 (`quality/releases/v1.0.0`) |
-| NF7 | The ontology is consistent under an OWL 2 reasoner. | met: HermiT 1.4.3 finds it consistent with no unsatisfiable classes, also together with each case-study description |
+| NF7 | The ontology is consistent under an OWL 2 reasoner. | met: HermiT 1.4.5 (via ROBOT 1.9.11, `quality/check_quality.py --robot`) finds it consistent with no unsatisfiable classes, also together with each case-study description |
 | NF8 | A new version does not break existing descriptions unless it is marked as incompatible. | met: `owl:incompatibleWith` for 0.1 |
 
 ### 6b. Functional requirements

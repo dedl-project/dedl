@@ -1,0 +1,20 @@
+# CQ14 (Medium; R2, case study)
+# On which data does gateway G decide, and which data is therefore needed although no task consumes it?
+# Answer: list of data, each with whether a task consumes it
+# Parameter: ?G is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?P ?G ?D ?consumedByTask WHERE {
+  ?P BBO:has_flowElements ?G .
+  ?G BBO:has_outgoing|^BBO:has_sourceRef ?flow .
+  ?flow BBO:has_conditionExpression/dedl:evaluatesDataResource ?D .
+  BIND(EXISTS { ?P BBO:has_flowElements ?task .
+                ?task BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?D } AS ?consumedByTask)
+}
+ORDER BY ?P ?G ?D

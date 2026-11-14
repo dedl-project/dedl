@@ -1,0 +1,41 @@
+# CQ28 (Medium; UC3)
+# If container image CI is compromised, which technical elements run it, who operates them, and which processes, participants and data are affected?
+# Answer: technical elements with their operators; dependent technical elements; affected processes with the participants they involve and the data they send to them
+# Parameter: ?image is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+# A process is affected if it calls a technical element that runs the image
+# or depends on one that does (as in CQ12).
+SELECT DISTINCT ?image ?T ?operator ?kind ?X WHERE {
+  ?T dedl:containerImage ?image .
+  OPTIONAL { ?T dedl:operatedBy|^dedl:operates ?operator }
+  {
+    ?X dedl:dependsOn+ ?T .
+    BIND("dependent technical element" AS ?kind)
+  }
+  UNION
+  {
+    ?X BBO:has_flowElements/dedl:invokesEndpoint/dedl:exposedBy/dedl:dependsOn* ?T .
+    BIND("affected process" AS ?kind)
+  }
+  UNION
+  {
+    ?P BBO:has_flowElements/dedl:invokesEndpoint/dedl:exposedBy/dedl:dependsOn* ?T .
+    ?P BBO:has_flowElements/dedl:invokesEndpoint/dedl:exposedBy/(dedl:operatedBy|^dedl:operates) ?X .
+    BIND("involved participant" AS ?kind)
+  }
+  UNION
+  {
+    ?task dedl:invokesEndpoint/dedl:exposedBy/dedl:dependsOn* ?T ;
+          dedl:mapsInput ?mapping .
+    ?mapping dedl:source|dedl:insertsDataResource ?X .
+    BIND("data sent" AS ?kind)
+  }
+}
+ORDER BY ?image ?kind ?X

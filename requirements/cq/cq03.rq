@@ -1,0 +1,18 @@
+# CQ3 (Medium; UC2)
+# Which endpoints does technical element T expose, with HTTP method and path?
+# Answer: triples (endpoint, method, path)
+# Parameter: ?T is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?T ?EP ?method ?path WHERE {
+  { ?T dedl:endpoint ?EP } UNION { ?EP dedl:exposedBy ?T }
+  OPTIONAL { ?EP schema:httpMethod ?method }
+  OPTIONAL { ?EP dedl:path ?path }
+}
+ORDER BY ?T ?path

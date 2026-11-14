@@ -1,0 +1,22 @@
+# CQ21 (High; UC5)
+# Which participants receive data D in process P, e.g. personal data such as a name?
+# Answer: per data item: endpoint, technical element and operating participant
+# Parameter: ?D, ?P is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+
+# Which data counts as personal is given by the asker: restrict ?D with VALUES.
+# Only the first recipient is visible: what a technical element does with the data is not described.
+SELECT DISTINCT ?P ?D ?ST ?EP ?T ?O WHERE {
+  ?P BBO:has_flowElements ?ST .
+  ?ST dedl:mapsInput ?mapping ;
+      dedl:invokesEndpoint ?EP .
+  { ?mapping dedl:source ?D } UNION { ?mapping dedl:insertsDataResource ?D }
+  ?EP dedl:exposedBy ?T .
+  OPTIONAL { ?T dedl:operatedBy|^dedl:operates ?O }
+}
+ORDER BY ?P ?D ?ST

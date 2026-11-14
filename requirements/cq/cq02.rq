@@ -1,0 +1,17 @@
+# CQ2 (Medium; UC3, UC5, UC6)
+# On which technical elements does technical element T depend, directly or transitively?
+# Answer: list of technical elements, each with whether it is a direct dependency
+# Parameter: ?T is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?T ?dependency ?direct WHERE {
+  ?T dedl:dependsOn+ ?dependency .
+  BIND(EXISTS { ?T dedl:dependsOn ?dependency } AS ?direct)
+}
+ORDER BY ?T DESC(?direct) ?dependency
