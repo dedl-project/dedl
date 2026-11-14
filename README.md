@@ -43,7 +43,8 @@ curl -L -H "Accept: text/turtle" https://w3id.org/dedl
 | `docs/1.0.0/`, `docs/0.1/` | documentation of each released version |
 | `docs/context.jsonld` | JSON-LD context with short names for all `dedl:` terms |
 | [`requirements/ORSD.md`](requirements/ORSD.md) | ontology requirements specification (LOT): purpose, scope, users, intended uses, competency questions and statements |
-| `quality/` | script for the OOPS! and FOOPS! checks; results per release in `quality/releases/` |
+| `quality/` | script for the OOPS!, FOOPS! and ROBOT (HermiT, OWL 2 DL) checks; results per release in `quality/releases/` |
+| `shapes/` | SHACL shapes for descriptions (`dedl-shapes.ttl`), validator `validate.py` and negative tests in `shapes/tests/` |
 
 The documentation is generated with [WIDOCO](https://github.com/dgarijo/Widoco) 1.4.25. Introduction, references and namespace table are written by hand.
 

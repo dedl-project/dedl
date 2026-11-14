@@ -117,7 +117,7 @@ LOT groups functional requirements into lists or tables of competency questions 
 | *R1* … *R17* | a check rule that existed before the requirement was written down (table below) |
 | *Case study* | a gap or error found while modelling a case study; the comment says which |
 
-**Check rules** referred to in this document. They are run over the case-study descriptions (`check_model.py`, Sect. 8).
+**Check rules** referred to in this document. They are run over the case-study descriptions (`check_model.py`, Sect. 8); all but R3, R4a and R6 are also SHACL shapes (Sect. 10).
 
 | Rule | Checks that |
 |---|---|
@@ -168,13 +168,13 @@ Requirements that a description must *satisfy* rather than questions it must ans
 
 | ID | Statement | Provenance | Checked by | Status |
 |---|---|---|---|---|
-| S1 | Every technical element is operated by exactly one participant. | OWL restriction on `TechnicalDataEcosystemElement` | SHACL (planned) | Proposed |
-| S2 | Every data ecosystem has at least one participant, one process and one technical element; every participant, technical element and process belongs to an ecosystem. | OWL restrictions on `DataEcosystem`, `DataEcosystemElement`, `Process` | SHACL (planned) | Proposed |
-| S3 | Every service task invokes exactly one endpoint, and every endpoint is exposed by exactly one technical element. | R11 | `check_model.py`, SHACL (planned) | Proposed |
-| S4 | Every parameter mapping takes its value in exactly one way: from earlier data, a constant or a template. | R7 | `check_model.py`, SHACL (planned) | Proposed |
-| S5 | A process uses data only after a task has produced it or it is an input of the process. | R14 | `check_model.py` | Proposed |
-| S6 | Every process can be executed by a described technical element, i.e. one that depends on all technical elements the process calls. | R1 | `check_model.py` | Proposed |
-| S7 | Every data ecosystem, participant, technical element, endpoint, entity, policy and process has a name (`schema:name`). | OWL restriction on `Base` | SHACL (planned) | Proposed |
+| S1 | Every technical element is operated by exactly one participant. | OWL restriction on `TechnicalDataEcosystemElement` | SHACL Core | Proposed |
+| S2 | Every data ecosystem has at least one participant, one process and one technical element; every participant, technical element and process belongs to an ecosystem. | OWL restrictions on `DataEcosystem`, `DataEcosystemElement`, `Process` | SHACL Core | Proposed |
+| S3 | Every service task invokes exactly one endpoint, and every endpoint is exposed by exactly one technical element. | R11 | `check_model.py`, SHACL Core | Proposed |
+| S4 | Every parameter mapping takes its value in exactly one way: from earlier data, a constant or a template. | R7 | `check_model.py`, SHACL Core | Proposed |
+| S5 | A process uses data only after a task has produced it or it is an input of the process. | R14 | `check_model.py`, SHACL-SPARQL | Proposed |
+| S6 | Every process can be executed by a described technical element, i.e. one that depends on all technical elements the process calls. | R1 | `check_model.py`, SHACL-SPARQL | Proposed |
+| S7 | Every data ecosystem, participant, technical element, endpoint, entity, policy and process has a name (`schema:name`). | OWL restriction on `Base` | SHACL Core | Proposed |
 
 ## 7. Pre-glossary of terms
 
@@ -207,3 +207,9 @@ Each accepted CQ becomes a test (LOT: functional ontological requirements formal
 - `cq/cqNN.rq` next to this document: one SPARQL query per CQ, with the requirement ID and a short description in the header comment, and parameters such as *E* or *P* as `VALUES`.
 - The runner executes the queries over the case studies and records per CQ the query, the answer and whether it was answered. It lives next to `check_model.py` with the case studies, because it needs the case-study graphs.
 - S³I (depth) should answer all questions with priority High and Medium; CQ21 may be empty for Catena-X, which describes no personal data. Catena-X (breadth) should answer at least CQ1–CQ4, CQ7, CQ10 and CQ11.
+
+Each statement is checked by a SHACL shape (`../shapes/dedl-shapes.ttl`):
+
+- The shapes cover S1–S7, the OWL restriction on `Entity` and the check rules R1, R2, R4b, R5 and R7–R17, in SHACL Core where a cardinality or value suffices and in SHACL-SPARQL where a rule follows paths through a process. R9 reports a warning, not a violation, because a description may leave out what a technical element does internally. R3, R4a and R6 compare text, such as path placeholders, with edges and remain in `check_model.py`.
+- `shapes/validate.py` validates a description with dedl.ttl as ontology graph, so that subclasses resolve.
+- `shapes/tests/` holds a synthetic description that satisfies every shape and 41 mutations of it, at least one per requirement, each of which must be detected (`test_shapes.py`).
