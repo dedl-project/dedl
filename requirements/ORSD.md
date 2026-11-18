@@ -62,6 +62,8 @@ Decision makers, researchers and learners benefit indirectly, through analyses a
 | UC6 | **Deployment.** An operator wants to derive deployment artefacts for its technical elements from the description, e.g. Docker Compose or Kubernetes manifests or a test environment. | U2, U3 | CQ1, CQ2, CQ23 |
 | UC7 | **Cross-ecosystem integration.** An architect or integrator wants to know which participants and technical elements several ecosystems share and which processes link them. | U2, U3 | CQ22, CQ27 |
 
+**Who carries out a use.** UC1–UC7 can be carried out by people or by AI assistants acting for them, e.g. an assistant that explains to a new participant how to join (UC1), explains why a process is affected by a change (UC3) or compares two ecosystems (UC5). DEDL-O gives such an assistant a fixed vocabulary with definitions, the CQ queries as tools whose answers can be traced back to the description, and the shapes to check what it produces. This adds no requirements beyond those of UC1–UC7.
+
 **Further uses** (not requirements of this version). DEDL-O also serves as target vocabulary for drafting architectures from natural-language requirements, which is subject of ongoing work; such drafts are checked with S1–S7 (UC4).
 
 ## 6. Ontology requirements
