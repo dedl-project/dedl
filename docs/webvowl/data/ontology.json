@@ -7,7 +7,7 @@
       "en" : "Data Ecosystem Description Language Ontology (DEDL-O)"
     },
     "iri" : "https://w3id.org/dedl",
-    "version" : "1.0.0",
+    "version" : "1.0.1",
     "author" : [ "https://orcid.org/0009-0002-5632-5464", "https://orcid.org/0000-0001-5970-6954" ],
     "description" : {
       "en" : "An ontology for describing the technical architecture, processes and API integration of data ecosystems."
@@ -19,7 +19,7 @@
       "priorVersion" : [ {
         "identifier" : "priorVersion",
         "language" : "undefined",
-        "value" : "https://w3id.org/dedl/0.1",
+        "value" : "https://w3id.org/dedl/1.0.0",
         "type" : "iri"
       } ],
       "creator" : [ {
@@ -54,14 +54,26 @@
       "versionInfo" : [ {
         "identifier" : "versionInfo",
         "language" : "undefined",
-        "value" : "1.0.0",
+        "value" : "1.0.1",
         "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://doi.org/10.1007/978-3-032-32026-1_7",
+        "type" : "iri"
       } ],
       "title" : [ {
         "identifier" : "title",
         "language" : "en",
         "value" : "Data Ecosystem Description Language Ontology (DEDL-O)",
         "type" : "label"
+      } ],
+      "backwardCompatibleWith" : [ {
+        "identifier" : "backwardCompatibleWith",
+        "language" : "undefined",
+        "value" : "https://w3id.org/dedl/1.0.0",
+        "type" : "iri"
       } ],
       "license" : [ {
         "identifier" : "license",
@@ -84,13 +96,7 @@
       "modified" : [ {
         "identifier" : "modified",
         "language" : "undefined",
-        "value" : "2026-11-08",
-        "type" : "label"
-      } ],
-      "bibliographicCitation" : [ {
-        "identifier" : "bibliographicCitation",
-        "language" : "en",
-        "value" : "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.0. https://w3id.org/dedl/1.0.0",
+        "value" : "2026-12-15",
         "type" : "label"
       } ],
       "preferredNamespaceUri" : [ {
@@ -99,10 +105,28 @@
         "value" : "https://w3id.org/dedl#",
         "type" : "label"
       } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "en",
+        "value" : "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.1. https://w3id.org/dedl/1.0.1",
+        "type" : "label"
+      } ],
       "issued" : [ {
         "identifier" : "issued",
         "language" : "undefined",
-        "value" : "2026-11-08",
+        "value" : "2026-12-15",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "en",
+        "value" : "Released",
+        "type" : "label"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.24052637",
         "type" : "label"
       } ]
     }
@@ -139,7 +163,7 @@
     "id" : "26",
     "type" : "owl:Class"
   }, {
-    "id" : "30",
+    "id" : "29",
     "type" : "owl:Class"
   }, {
     "id" : "32",
@@ -193,7 +217,7 @@
     "id" : "18",
     "type" : "owl:Class"
   }, {
-    "id" : "82",
+    "id" : "81",
     "type" : "owl:Class"
   }, {
     "id" : "94",
@@ -208,13 +232,13 @@
     "id" : "106",
     "type" : "owl:Class"
   }, {
-    "id" : "79",
+    "id" : "78",
     "type" : "owl:Class"
   }, {
     "id" : "111",
     "type" : "owl:Class"
   }, {
-    "id" : "80",
+    "id" : "79",
     "type" : "owl:Class"
   }, {
     "id" : "121",
@@ -223,8 +247,8 @@
     "id" : "87",
     "type" : "owl:Class"
   }, {
-    "id" : "99",
-    "type" : "owl:Thing"
+    "id" : "34",
+    "type" : "rdfs:Literal"
   }, {
     "id" : "22",
     "type" : "rdfs:Literal"
@@ -232,8 +256,8 @@
     "id" : "16",
     "type" : "owl:Thing"
   }, {
-    "id" : "34",
-    "type" : "rdfs:Literal"
+    "id" : "99",
+    "type" : "owl:Thing"
   }, {
     "id" : "124",
     "type" : "owl:Class"
@@ -250,7 +274,7 @@
     "id" : "126",
     "type" : "rdfs:Literal"
   }, {
-    "id" : "12",
+    "id" : "10",
     "type" : "rdfs:Literal"
   }, {
     "id" : "85",
@@ -280,22 +304,19 @@
     "id" : "67",
     "type" : "owl:Class"
   }, {
-    "id" : "158",
-    "type" : "owl:Class"
-  }, {
     "id" : "69",
     "type" : "owl:Class"
   }, {
-    "id" : "163",
+    "id" : "162",
     "type" : "owl:Class"
   }, {
     "id" : "84",
     "type" : "owl:Class"
   }, {
-    "id" : "31",
+    "id" : "30",
     "type" : "owl:Class"
   }, {
-    "id" : "81",
+    "id" : "80",
     "type" : "owl:Class"
   }, {
     "id" : "95",
@@ -316,13 +337,13 @@
     "id" : "58",
     "type" : "owl:Class"
   }, {
-    "id" : "9",
+    "id" : "12",
     "type" : "owl:Class"
   }, {
-    "id" : "179",
+    "id" : "178",
     "type" : "owl:Class"
   }, {
-    "id" : "149",
+    "id" : "148",
     "type" : "rdfs:Literal"
   }, {
     "id" : "41",
@@ -340,16 +361,16 @@
     "id" : "90",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "176",
+    "id" : "175",
     "type" : "owl:Class"
   }, {
-    "id" : "11",
+    "id" : "9",
     "type" : "owl:Thing"
   }, {
     "id" : "3",
     "type" : "owl:Class"
   }, {
-    "id" : "105",
+    "id" : "104",
     "type" : "rdfs:Literal"
   }, {
     "id" : "39",
@@ -361,16 +382,16 @@
     "id" : "57",
     "type" : "owl:Class"
   }, {
-    "id" : "181",
+    "id" : "180",
     "type" : "owl:Class"
   }, {
     "id" : "49",
     "type" : "owl:Class"
   }, {
-    "id" : "161",
+    "id" : "160",
     "type" : "owl:Class"
   }, {
-    "id" : "187",
+    "id" : "185",
     "type" : "owl:Class"
   } ],
   "classAttribute" : [ {
@@ -382,7 +403,7 @@
       "en" : "Entity"
     },
     "comment" : {
-      "en" : "Any identifiable object of a participant within the data ecosystem, e.g. a device or digital resource."
+      "en" : "Any identifiable object of a participant within the data ecosystem, e.g., a device or digital resource."
     },
     "id" : "0",
     "superClasses" : [ "1" ]
@@ -395,7 +416,7 @@
       "en" : "API"
     },
     "comment" : {
-      "en" : "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g. IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."
+      "en" : "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g., IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."
     },
     "id" : "2",
     "superClasses" : [ "3" ]
@@ -554,8 +575,8 @@
     "comment" : {
       "en" : "A mandatory process that manages the creation of digital identities, enabling Participants to access a data ecosystem."
     },
-    "id" : "30",
-    "superClasses" : [ "31" ]
+    "id" : "29",
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#Status",
     "baseIri" : "https://w3id.org/dedl",
@@ -761,19 +782,6 @@
     "id" : "50",
     "superClasses" : [ "48" ]
   }, {
-    "iri" : "https://w3id.org/dedl#Policy",
-    "baseIri" : "https://w3id.org/dedl",
-    "instances" : 0,
-    "label" : {
-      "IRI-based" : "Policy",
-      "en" : "Policy"
-    },
-    "comment" : {
-      "en" : "A set of rules or guidelines that govern data usage, sharing, and access."
-    },
-    "id" : "54",
-    "superClasses" : [ "1" ]
-  }, {
     "iri" : "https://w3id.org/dedl#PolicyLanguage",
     "baseIri" : "https://w3id.org/dedl",
     "instances" : 0,
@@ -855,7 +863,20 @@
     "comment" : {
       "en" : "A formal language for defining and expressing policies."
     },
-    "id" : "55"
+    "id" : "54"
+  }, {
+    "iri" : "https://w3id.org/dedl#Policy",
+    "baseIri" : "https://w3id.org/dedl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Policy",
+      "en" : "Policy"
+    },
+    "comment" : {
+      "en" : "A set of rules or guidelines that govern data usage, sharing, and access."
+    },
+    "id" : "55",
+    "superClasses" : [ "1" ]
   }, {
     "iri" : "https://w3id.org/dedl#Transacting",
     "baseIri" : "https://w3id.org/dedl",
@@ -869,7 +890,7 @@
       "en" : "A mandatory process that enables the exchange or transfer of data or other resources between Participants within a data ecosystem."
     },
     "id" : "56",
-    "superClasses" : [ "31" ]
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#Storage",
     "baseIri" : "https://w3id.org/dedl",
@@ -914,7 +935,7 @@
       }
     } ],
     "comment" : {
-      "en" : "An outcome regarding an authorization request, e.g. Allow or Deny."
+      "en" : "An outcome regarding an authorization request, e.g., Allow or Deny."
     },
     "id" : "64"
   }, {
@@ -947,7 +968,7 @@
       }
     } ],
     "comment" : {
-      "en" : "An element used to verify the identity of a user or entity (e.g. password, token, biometrics)."
+      "en" : "An element used to verify the identity of a user or entity (e.g., password, token, biometrics)."
     },
     "id" : "72"
   }, {
@@ -962,7 +983,7 @@
       "en" : "A Process of a data ecosystem that determines whether an entity may access a resource. Its members are concrete processes; the general interaction pattern is described by AuthorizationPattern."
     },
     "id" : "76",
-    "superClasses" : [ "31" ]
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#HttpResponse",
     "baseIri" : "https://w3id.org/dedl",
@@ -997,7 +1018,7 @@
       "IRI-based" : "TechnicalDataEcosystemElement",
       "en" : "TechnicalDataEcosystemElement"
     },
-    "subClasses" : [ "23", "48", "79", "80", "81", "82", "3" ],
+    "subClasses" : [ "23", "48", "78", "79", "80", "81", "3" ],
     "comment" : {
       "en" : "A subclass of DataEcosystemElement focused on technical components necessary for the operation of a data ecosystem."
     },
@@ -1016,7 +1037,7 @@
       "en" : "An optional process where participants discuss and agree on policies leading to contracts within a data ecosystem."
     },
     "id" : "18",
-    "superClasses" : [ "31" ]
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#Communication",
     "baseIri" : "https://w3id.org/dedl",
@@ -1028,7 +1049,7 @@
     "comment" : {
       "en" : "A mechanism through which participants in a data ecosystem exchange information and interact with each other."
     },
-    "id" : "82",
+    "id" : "81",
     "superClasses" : [ "24" ]
   }, {
     "iri" : "https://w3id.org/dedl#Publishing",
@@ -1043,7 +1064,7 @@
       "en" : "An optional process that makes data discoverable and allows its findability through catalogs or metadata integration."
     },
     "id" : "94",
-    "superClasses" : [ "31" ]
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#ParameterMapping",
     "baseIri" : "https://w3id.org/dedl",
@@ -1071,7 +1092,7 @@
     "label" : {
       "IRI-based" : "Process"
     },
-    "subClasses" : [ "31" ],
+    "subClasses" : [ "30" ],
     "attributes" : [ "external" ],
     "id" : "100"
   }, {
@@ -1128,7 +1149,7 @@
     "comment" : {
       "en" : "An infrastructure required for executing services within a data ecosystem, providing the necessary computing resources."
     },
-    "id" : "79",
+    "id" : "78",
     "superClasses" : [ "24" ]
   }, {
     "iri" : "https://w3id.org/dedl#Finding",
@@ -1142,7 +1163,7 @@
       "en" : "An optional process that enables information or data to be found within a data ecosystem."
     },
     "id" : "111",
-    "superClasses" : [ "31" ]
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#Service",
     "baseIri" : "https://w3id.org/dedl",
@@ -1154,7 +1175,7 @@
     "comment" : {
       "en" : "A service developed to address specific needs within a data ecosystem, often involving data processing or visualization."
     },
-    "id" : "80",
+    "id" : "79",
     "superClasses" : [ "24" ]
   }, {
     "iri" : "https://w3id.org/dedl#Reference",
@@ -1165,7 +1186,7 @@
       "en" : "Reference"
     },
     "comment" : {
-      "en" : "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g. inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."
+      "en" : "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g., inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."
     },
     "attributes" : [ "deprecated" ],
     "id" : "121"
@@ -1183,11 +1204,11 @@
     "id" : "87",
     "superClasses" : [ "18" ]
   }, {
-    "iri" : "http://www.w3.org/2002/07/owl#Thing",
-    "baseIri" : "http://owl2vowl.de",
-    "id" : "99",
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "34",
     "label" : {
-      "undefined" : "Thing"
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
     }
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
@@ -1204,11 +1225,11 @@
       "undefined" : "Thing"
     }
   }, {
-    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
-    "id" : "34",
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "99",
     "label" : {
-      "IRI-based" : "Literal",
-      "undefined" : "Literal"
+      "undefined" : "Thing"
     }
   }, {
     "iri" : "https://w3id.org/dedl#IdentityProvider",
@@ -1222,7 +1243,7 @@
       "en" : "A subclass of IdentityAndAccessManagement representing a component responsible for managing digital identities, facilitating onboarding and offboarding processes in a data ecosystem."
     },
     "id" : "124",
-    "superClasses" : [ "81" ]
+    "superClasses" : [ "80" ]
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "id" : "125",
@@ -1239,7 +1260,7 @@
       "en" : "HttpParameter"
     },
     "comment" : {
-      "en" : "A single parameter of an HTTP request that is carried outside the body, i.e. in the path or in a header."
+      "en" : "A single parameter of an HTTP request that is carried outside the body, i.e., in the path or in a header."
     },
     "id" : "43"
   }, {
@@ -1258,7 +1279,7 @@
     }
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
-    "id" : "12",
+    "id" : "10",
     "label" : {
       "IRI-based" : "Literal",
       "undefined" : "Literal"
@@ -1386,7 +1407,7 @@
       "IRI-based" : "Base",
       "en" : "Base"
     },
-    "subClasses" : [ "0", "54", "31", "25", "37" ],
+    "subClasses" : [ "0", "55", "30", "25", "37" ],
     "comment" : {
       "en" : "Common superclass of everything a DEDL model describes as a named thing: data ecosystems, their elements (participants and technical elements), entities, policies and processes. Every instance carries a human-readable schema:name and should carry a schema:description. It replaces the attributes id, name and description of the Base class in the DEDL information model; the id is the IRI of the instance."
     },
@@ -1431,15 +1452,6 @@
     "attributes" : [ "external" ],
     "id" : "67"
   }, {
-    "iri" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
-    "baseIri" : "http://www.w3.org/1999/02/22-rdf-syntax-ns",
-    "instances" : 0,
-    "label" : {
-      "IRI-based" : "Property"
-    },
-    "attributes" : [ "external" ],
-    "id" : "158"
-  }, {
     "iri" : "https://w3id.org/dedl#Authorizator",
     "baseIri" : "https://w3id.org/dedl",
     "instances" : 0,
@@ -1451,7 +1463,7 @@
       "en" : "A participant or component that assesses permissions and enforces authorization decisions."
     },
     "id" : "69",
-    "superClasses" : [ "81" ]
+    "superClasses" : [ "80" ]
   }, {
     "iri" : "https://w3id.org/dedl#HttpLocation",
     "baseIri" : "https://w3id.org/dedl",
@@ -1484,7 +1496,7 @@
     "comment" : {
       "en" : "Enumeration of the places in an HTTP request in which a parameter can be carried. The request body is not part of this enumeration; it is described through requestHttpBodySchema."
     },
-    "id" : "163"
+    "id" : "162"
   }, {
     "iri" : "https://w3id.org/dedl#Authenticator",
     "baseIri" : "https://w3id.org/dedl",
@@ -1497,7 +1509,7 @@
       "en" : "An Participant or component responsible for carrying out the authentication process."
     },
     "id" : "84",
-    "superClasses" : [ "81" ]
+    "superClasses" : [ "80" ]
   }, {
     "iri" : "https://w3id.org/dedl#Process",
     "baseIri" : "https://w3id.org/dedl",
@@ -1506,11 +1518,11 @@
       "IRI-based" : "Process",
       "en" : "Process"
     },
-    "subClasses" : [ "76", "94", "111", "161", "154", "18", "56", "30" ],
+    "subClasses" : [ "76", "94", "111", "160", "154", "18", "56", "29" ],
     "comment" : {
       "en" : "A series of operations or activities performed within the data ecosystem."
     },
-    "id" : "31",
+    "id" : "30",
     "superClasses" : [ "100", "1" ]
   }, {
     "iri" : "https://w3id.org/dedl#IdentityAndAccessManagement",
@@ -1524,7 +1536,7 @@
     "comment" : {
       "en" : "A framework ensuring that only authorized Participants have access to a data ecosystem."
     },
-    "id" : "81",
+    "id" : "80",
     "superClasses" : [ "24" ]
   }, {
     "iri" : "https://w3id.org/dedl#DataStoring",
@@ -1571,7 +1583,7 @@
       "en" : "A Process of a data ecosystem that verifies the identity of a user or entity. Its members are concrete processes; the general interaction pattern is described by AuthenticationPattern."
     },
     "id" : "154",
-    "superClasses" : [ "31" ]
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://www.irit.fr/recherches/MELODI/ontologies/BBO#InputSet",
     "baseIri" : "https://www.irit.fr/recherches/MELODI/ontologies/BBO",
@@ -1610,7 +1622,7 @@
       "IRI-based" : "Task"
     },
     "attributes" : [ "external" ],
-    "id" : "9"
+    "id" : "12"
   }, {
     "iri" : "https://w3id.org/dedl#AuthenticationRiskContext",
     "baseIri" : "https://w3id.org/dedl",
@@ -1663,11 +1675,11 @@
     "comment" : {
       "en" : "Contextual attributes (time, location, device) that affect authentication risk levels."
     },
-    "id" : "179"
+    "id" : "178"
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
-    "id" : "149",
+    "id" : "148",
     "label" : {
       "IRI-based" : "Literal",
       "undefined" : "Literal"
@@ -1716,11 +1728,11 @@
     },
     "subClasses" : [ "39" ],
     "attributes" : [ "external" ],
-    "id" : "176"
+    "id" : "175"
   }, {
     "iri" : "http://www.w3.org/2002/07/owl#Thing",
     "baseIri" : "http://owl2vowl.de",
-    "id" : "11",
+    "id" : "9",
     "label" : {
       "undefined" : "Thing"
     }
@@ -1740,7 +1752,7 @@
     "superClasses" : [ "24" ]
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
-    "id" : "105",
+    "id" : "104",
     "label" : {
       "IRI-based" : "Literal",
       "undefined" : "Literal"
@@ -1757,7 +1769,7 @@
       "en" : "A subclass of Participant representing a natural person."
     },
     "id" : "39",
-    "superClasses" : [ "36", "176" ]
+    "superClasses" : [ "36", "175" ]
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#boolean",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
@@ -1794,7 +1806,7 @@
       "IRI-based" : "DataSchema"
     },
     "attributes" : [ "external" ],
-    "id" : "181"
+    "id" : "180"
   }, {
     "iri" : "https://w3id.org/dedl#AgreementStorage",
     "baseIri" : "https://w3id.org/dedl",
@@ -1819,8 +1831,8 @@
     "comment" : {
       "en" : "A mandatory process for removing participant identities from a data ecosystem ensuring compliance or voluntary exit."
     },
-    "id" : "161",
-    "superClasses" : [ "31" ]
+    "id" : "160",
+    "superClasses" : [ "30" ]
   }, {
     "iri" : "https://w3id.org/dedl#AccessControlModel",
     "baseIri" : "https://w3id.org/dedl",
@@ -1903,17 +1915,17 @@
     "comment" : {
       "en" : "A conceptual framework defining how access to resources is managed, granted, and restricted."
     },
-    "id" : "187"
+    "id" : "185"
   } ],
   "property" : [ {
     "id" : "4",
     "type" : "owl:datatypeProperty"
   }, {
     "id" : "8",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "10",
     "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "11",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "14",
     "type" : "owl:objectProperty"
@@ -1924,7 +1936,7 @@
     "id" : "28",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "29",
+    "id" : "31",
     "type" : "owl:objectProperty"
   }, {
     "id" : "33",
@@ -1972,7 +1984,7 @@
     "id" : "77",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "78",
+    "id" : "82",
     "type" : "owl:objectProperty"
   }, {
     "id" : "83",
@@ -2006,10 +2018,10 @@
     "type" : "rdfs:SubClassOf"
   }, {
     "id" : "103",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "104",
     "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "105",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "107",
     "type" : "owl:datatypeProperty"
@@ -2108,10 +2120,10 @@
     "type" : "rdfs:SubClassOf"
   }, {
     "id" : "147",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "148",
     "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "149",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "150",
     "type" : "owl:objectProperty"
@@ -2134,23 +2146,26 @@
     "id" : "157",
     "type" : "rdfs:SubClassOf"
   }, {
+    "id" : "158",
+    "type" : "rdfs:SubClassOf"
+  }, {
     "id" : "159",
     "type" : "rdfs:SubClassOf"
   }, {
-    "id" : "160",
+    "id" : "161",
     "type" : "rdfs:SubClassOf"
   }, {
-    "id" : "162",
-    "type" : "rdfs:SubClassOf"
+    "id" : "163",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "164",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "165",
     "type" : "owl:datatypeProperty"
   }, {
-    "id" : "166",
+    "id" : "165",
     "type" : "owl:objectProperty"
+  }, {
+    "id" : "166",
+    "type" : "rdfs:SubClassOf"
   }, {
     "id" : "167",
     "type" : "rdfs:SubClassOf"
@@ -2167,11 +2182,11 @@
     "id" : "171",
     "type" : "rdfs:SubClassOf"
   }, {
-    "id" : "172",
-    "type" : "rdfs:SubClassOf"
-  }, {
     "id" : "130",
     "type" : "owl:objectProperty"
+  }, {
+    "id" : "172",
+    "type" : "rdfs:SubClassOf"
   }, {
     "id" : "173",
     "type" : "rdfs:SubClassOf"
@@ -2179,16 +2194,16 @@
     "id" : "174",
     "type" : "rdfs:SubClassOf"
   }, {
-    "id" : "175",
+    "id" : "176",
     "type" : "rdfs:SubClassOf"
   }, {
     "id" : "177",
-    "type" : "rdfs:SubClassOf"
-  }, {
-    "id" : "178",
     "type" : "owl:datatypeProperty"
   }, {
-    "id" : "180",
+    "id" : "179",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "181",
     "type" : "owl:objectProperty"
   }, {
     "id" : "182",
@@ -2200,14 +2215,14 @@
     "id" : "184",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "185",
-    "type" : "owl:objectProperty"
-  }, {
     "id" : "186",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "188",
+    "id" : "187",
     "type" : "owl:disjointWith"
+  }, {
+    "id" : "188",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "189",
     "type" : "owl:objectProperty"
@@ -2222,9 +2237,6 @@
     "type" : "owl:objectProperty"
   }, {
     "id" : "193",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "194",
     "type" : "owl:objectProperty"
   } ],
   "propertyAttribute" : [ {
@@ -2242,6 +2254,16 @@
     "attributes" : [ "datatype" ],
     "id" : "4"
   }, {
+    "iri" : "https://schema.org/description",
+    "baseIri" : "https://schema.org",
+    "range" : "10",
+    "label" : {
+      "IRI-based" : "description"
+    },
+    "domain" : "9",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "8"
+  }, {
     "iri" : "https://w3id.org/dedl#invokesEndpoint",
     "baseIri" : "https://w3id.org/dedl",
     "range" : "5",
@@ -2249,22 +2271,12 @@
       "IRI-based" : "invokesEndpoint",
       "en" : "invokesEndpoint"
     },
-    "domain" : "9",
+    "domain" : "12",
     "comment" : {
       "en" : "Indicates that a task invokes an API endpoint."
     },
     "attributes" : [ "object" ],
-    "id" : "8"
-  }, {
-    "iri" : "https://schema.org/description",
-    "baseIri" : "https://schema.org",
-    "range" : "12",
-    "label" : {
-      "IRI-based" : "description"
-    },
-    "domain" : "11",
-    "attributes" : [ "external", "datatype" ],
-    "id" : "10"
+    "id" : "11"
   }, {
     "iri" : "https://w3id.org/dedl#target",
     "baseIri" : "https://w3id.org/dedl",
@@ -2286,8 +2298,8 @@
     "label" : {
       "IRI-based" : "httpMethod"
     },
-    "domain" : "11",
-    "attributes" : [ "external", "datatype" ],
+    "domain" : "9",
+    "attributes" : [ "datatype", "external" ],
     "id" : "21"
   }, {
     "iri" : "https://w3id.org/dedl#endpoint",
@@ -2311,12 +2323,12 @@
       "IRI-based" : "mapsOutput",
       "en" : "mapsOutput"
     },
-    "domain" : "9",
+    "domain" : "12",
     "comment" : {
       "en" : "Associates a Task with a mapping that reads a field of the response into a DataResource of the process."
     },
     "attributes" : [ "object" ],
-    "id" : "29"
+    "id" : "31"
   }, {
     "iri" : "https://www.w3.org/2019/wot/json-schema#propertyName",
     "baseIri" : "https://www.w3.org/2019/wot/json-schema",
@@ -2332,11 +2344,11 @@
     "label" : {
       "IRI-based" : "propertyName"
     },
-    "domain" : "11",
+    "domain" : "9",
     "comment" : {
       "en" : "Used on the DataSchema of a body field to state the JSON key under which it appears, which must match the API exactly."
     },
-    "attributes" : [ "external", "datatype" ],
+    "attributes" : [ "datatype", "external" ],
     "id" : "33"
   }, {
     "iri" : "https://w3id.org/dedl#containerImage",
@@ -2362,7 +2374,7 @@
     },
     "domain" : "43",
     "comment" : {
-      "en" : "Literal name of an HttpParameter as it appears in the request, i.e. the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."
+      "en" : "Literal name of an HttpParameter as it appears in the request, i.e., the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."
     },
     "attributes" : [ "datatype" ],
     "id" : "42"
@@ -2376,7 +2388,7 @@
     },
     "domain" : "5",
     "comment" : {
-      "en" : "Specifies how the credentials are carried when calling the endpoint, e.g. as a bearer token."
+      "en" : "Specifies how the credentials are carried when calling the endpoint, e.g., as a bearer token."
     },
     "attributes" : [ "object" ],
     "id" : "45"
@@ -2403,7 +2415,7 @@
       "IRI-based" : "byDataEcosystem",
       "en" : "byDataEcosystem"
     },
-    "domain" : "31",
+    "domain" : "30",
     "comment" : {
       "en" : "Indicates the Process belonging to a DataEcosystem."
     },
@@ -2417,8 +2429,8 @@
       "IRI-based" : "name"
     },
     "minCardinality" : "1",
-    "domain" : "11",
-    "attributes" : [ "external", "datatype" ],
+    "domain" : "9",
+    "attributes" : [ "datatype", "external" ],
     "id" : "59"
   }, {
     "iri" : "https://w3id.org/dedl#inParticipant",
@@ -2453,7 +2465,7 @@
     },
     "domain" : "24",
     "comment" : {
-      "en" : "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g. a cloud hoster) is not the operator in this sense."
+      "en" : "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g., a cloud hoster) is not the operator in this sense."
     },
     "attributes" : [ "object" ],
     "id" : "62"
@@ -2481,7 +2493,7 @@
     },
     "domain" : "69",
     "comment" : {
-      "en" : "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g. poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."
+      "en" : "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g., poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."
     },
     "attributes" : [ "object" ],
     "id" : "68"
@@ -2563,7 +2575,7 @@
       "en" : "Lists a DataResource whose value is inserted into the valueTemplate of this mapping. Used only together with valueTemplate; the placeholders of the template and the listed resources correspond one to one. Kept apart from source and evaluatesDataResource so that each property has a single meaning."
     },
     "attributes" : [ "object" ],
-    "id" : "78"
+    "id" : "82"
   }, {
     "iri" : "https://w3id.org/dedl#authenticationPattern",
     "baseIri" : "https://w3id.org/dedl",
@@ -2574,7 +2586,7 @@
     },
     "domain" : "84",
     "comment" : {
-      "en" : "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g. one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."
+      "en" : "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g., one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."
     },
     "attributes" : [ "object" ],
     "id" : "83"
@@ -2602,7 +2614,7 @@
     },
     "domain" : "43",
     "comment" : {
-      "en" : "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g. base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."
+      "en" : "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g., base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."
     },
     "attributes" : [ "object" ],
     "id" : "86"
@@ -2644,7 +2656,7 @@
     },
     "domain" : "75",
     "comment" : {
-      "en" : "HTTP status code of a response, e.g. 201 or 404."
+      "en" : "HTTP status code of a response, e.g., 201 or 404."
     },
     "attributes" : [ "datatype" ],
     "id" : "92"
@@ -2658,7 +2670,7 @@
     },
     "domain" : "24",
     "comment" : {
-      "en" : "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfil its function, e.g. by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g. DataStorage, IdentityProvider). How it is realised, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modelled in detail."
+      "en" : "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfill its function, e.g., by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g., DataStorage, IdentityProvider). How it is realized, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modeled in detail."
     },
     "attributes" : [ "object" ],
     "id" : "97"
@@ -2672,19 +2684,19 @@
     },
     "domain" : "67",
     "comment" : {
-      "en" : "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g. vc:VerifiableCredential)."
+      "en" : "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g., vc:VerifiableCredential)."
     },
     "attributes" : [ "object" ],
     "id" : "98"
   }, {
     "iri" : "https://w3id.org/dedl#policyLanguage",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "55",
+    "range" : "54",
     "label" : {
       "IRI-based" : "policyLanguage",
       "en" : "policyLanguage"
     },
-    "domain" : "54",
+    "domain" : "55",
     "comment" : {
       "en" : "Specifies the PolicyLanguage used to express or encode a Policy."
     },
@@ -2693,8 +2705,18 @@
   }, {
     "range" : "48",
     "domain" : "27",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "102"
+  }, {
+    "iri" : "https://schema.org/urlTemplate",
+    "baseIri" : "https://schema.org",
+    "range" : "104",
+    "label" : {
+      "IRI-based" : "urlTemplate"
+    },
+    "domain" : "9",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "103"
   }, {
     "iri" : "https://w3id.org/dedl#inDataEcosystem",
     "baseIri" : "https://w3id.org/dedl",
@@ -2708,17 +2730,7 @@
       "en" : "Indicates the DataEcosystem a DataEcosystemElement belongs to (inverse of dataEcosystemElement)."
     },
     "attributes" : [ "object" ],
-    "id" : "103"
-  }, {
-    "iri" : "https://schema.org/urlTemplate",
-    "baseIri" : "https://schema.org",
-    "range" : "105",
-    "label" : {
-      "IRI-based" : "urlTemplate"
-    },
-    "domain" : "11",
-    "attributes" : [ "external", "datatype" ],
-    "id" : "104"
+    "id" : "105"
   }, {
     "iri" : "https://w3id.org/dedl#authenticationRequired",
     "baseIri" : "https://w3id.org/dedl",
@@ -2736,27 +2748,27 @@
   }, {
     "range" : "48",
     "domain" : "50",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "109"
   }, {
     "range" : "56",
     "domain" : "58",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "110"
   }, {
     "range" : "27",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "112"
   }, {
     "range" : "36",
     "domain" : "39",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "113"
   }, {
     "range" : "56",
     "domain" : "57",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "114"
   }, {
     "iri" : "https://w3id.org/dedl#authorizationArchitecture",
@@ -2775,32 +2787,32 @@
   }, {
     "range" : "27",
     "domain" : "49",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "116"
   }, {
     "range" : "1",
     "domain" : "25",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "117"
   }, {
     "range" : "1",
-    "domain" : "31",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "30",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "118"
   }, {
     "range" : "36",
     "domain" : "38",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "119"
   }, {
     "range" : "1",
     "domain" : "37",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "120"
   }, {
     "iri" : "https://w3id.org/dedl#process",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "31",
+    "range" : "30",
     "label" : {
       "IRI-based" : "process",
       "en" : "process"
@@ -2814,26 +2826,26 @@
   }, {
     "range" : "1",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "122"
   }, {
     "range" : "1",
-    "domain" : "54",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "55",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "123"
   }, {
     "range" : "24",
-    "domain" : "81",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "80",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "127"
   }, {
     "range" : "24",
     "domain" : "3",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "129"
   }, {
     "iri" : "https://w3id.org/dedl#dataEcosystemElement",
-    "inverse" : "103",
+    "inverse" : "105",
     "baseIri" : "https://w3id.org/dedl",
     "range" : "37",
     "label" : {
@@ -2843,14 +2855,14 @@
     "domain" : "25",
     "subproperty" : [ "70", "130" ],
     "comment" : {
-      "en" : "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialised by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."
+      "en" : "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialized by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."
     },
     "attributes" : [ "object" ],
     "id" : "71"
   }, {
     "range" : "24",
-    "domain" : "82",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "81",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "131"
   }, {
     "iri" : "https://w3id.org/dedl#usedBy",
@@ -2889,7 +2901,7 @@
       "IRI-based" : "mapsInput",
       "en" : "mapsInput"
     },
-    "domain" : "9",
+    "domain" : "12",
     "comment" : {
       "en" : "Associates a Task with a mapping that fills a field of the request it sends. BBO has no DataAssociations, so the wiring between process data and message fields has no equivalent there."
     },
@@ -2898,53 +2910,67 @@
   }, {
     "range" : "24",
     "domain" : "48",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "135"
   }, {
     "range" : "24",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "136"
   }, {
     "range" : "24",
-    "domain" : "80",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "79",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "137"
   }, {
     "range" : "24",
-    "domain" : "79",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "78",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "138"
   }, {
     "range" : "7",
     "domain" : "5",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "139"
   }, {
     "range" : "128",
     "domain" : "38",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "140"
   }, {
     "range" : "37",
     "domain" : "36",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "141"
   }, {
     "range" : "37",
     "domain" : "24",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "142"
   }, {
-    "range" : "81",
+    "range" : "80",
     "domain" : "84",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "143"
   }, {
-    "range" : "81",
+    "range" : "80",
     "domain" : "124",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "144"
+  }, {
+    "iri" : "https://w3id.org/dedl#constantValue",
+    "baseIri" : "https://w3id.org/dedl",
+    "range" : "148",
+    "label" : {
+      "IRI-based" : "constantValue",
+      "en" : "constantValue"
+    },
+    "domain" : "15",
+    "comment" : {
+      "en" : "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g., string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "147"
   }, {
     "iri" : "https://w3id.org/dedl#evaluatesDataResource",
     "baseIri" : "https://w3id.org/dedl",
@@ -2958,21 +2984,7 @@
       "en" : "Associates an Expression with a DataResource it evaluates. BBO offers no such link: conditions are opaque text in BBO:body, and the only DataResource-valued properties are bound to Throw- and CatchEvents. Identifiers used inside the body are the @id of the referenced resources, which makes the pair body/evaluatesDataResource machine-checkable."
     },
     "attributes" : [ "object" ],
-    "id" : "147"
-  }, {
-    "iri" : "https://w3id.org/dedl#constantValue",
-    "baseIri" : "https://w3id.org/dedl",
-    "range" : "149",
-    "label" : {
-      "IRI-based" : "constantValue",
-      "en" : "constantValue"
-    },
-    "domain" : "15",
-    "comment" : {
-      "en" : "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g. string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."
-    },
-    "attributes" : [ "datatype" ],
-    "id" : "148"
+    "id" : "149"
   }, {
     "iri" : "https://w3id.org/dedl#composedOf",
     "inverse" : "51",
@@ -2989,50 +3001,50 @@
     "attributes" : [ "object" ],
     "id" : "150"
   }, {
-    "range" : "81",
+    "range" : "80",
     "domain" : "69",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "151"
   }, {
-    "range" : "31",
+    "range" : "30",
     "domain" : "18",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "152"
   }, {
-    "range" : "31",
+    "range" : "30",
     "domain" : "154",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "153"
   }, {
-    "range" : "31",
-    "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "range" : "30",
+    "domain" : "29",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "155"
   }, {
-    "range" : "31",
+    "range" : "30",
     "domain" : "56",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "156"
   }, {
-    "range" : "31",
+    "range" : "30",
     "domain" : "94",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "157"
   }, {
-    "range" : "31",
+    "range" : "30",
     "domain" : "76",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "158"
+  }, {
+    "range" : "30",
+    "domain" : "160",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "159"
   }, {
-    "range" : "31",
-    "domain" : "161",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "160"
-  }, {
-    "range" : "31",
+    "range" : "30",
     "domain" : "111",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "162"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "161"
   }, {
     "iri" : "https://w3id.org/dedl#authenticationProtocol",
     "baseIri" : "https://w3id.org/dedl",
@@ -3046,7 +3058,7 @@
       "en" : "Specifies the AuthenticationProtocol an Authenticator follows."
     },
     "attributes" : [ "object" ],
-    "id" : "164"
+    "id" : "163"
   }, {
     "iri" : "http://www.w3.org/ns/dcat#endpointURL",
     "baseIri" : "http://www.w3.org/ns/dcat",
@@ -3054,9 +3066,9 @@
     "label" : {
       "IRI-based" : "endpointURL"
     },
-    "domain" : "11",
-    "attributes" : [ "external", "datatype" ],
-    "id" : "165"
+    "domain" : "9",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "164"
   }, {
     "iri" : "https://w3id.org/dedl#operator",
     "baseIri" : "https://w3id.org/dedl",
@@ -3068,40 +3080,40 @@
     "superproperty" : [ "130" ],
     "domain" : "25",
     "comment" : {
-      "en" : "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g. setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."
+      "en" : "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g., setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."
     },
     "attributes" : [ "object" ],
-    "id" : "166"
+    "id" : "165"
   }, {
     "range" : "94",
     "domain" : "96",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "167"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "166"
   }, {
     "range" : "94",
     "domain" : "95",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "168"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "167"
   }, {
     "range" : "100",
-    "domain" : "31",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "169"
+    "domain" : "30",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "168"
   }, {
     "range" : "3",
     "domain" : "13",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "170"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "169"
   }, {
     "range" : "3",
     "domain" : "2",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "171"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "170"
   }, {
     "range" : "3",
     "domain" : "145",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "172"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "171"
   }, {
     "iri" : "https://w3id.org/dedl#participant",
     "baseIri" : "https://w3id.org/dedl",
@@ -3112,7 +3124,7 @@
     },
     "superproperty" : [ "71" ],
     "domain" : "25",
-    "subproperty" : [ "166" ],
+    "subproperty" : [ "165" ],
     "comment" : {
       "en" : "Specifies a participant within a DataEcosystem."
     },
@@ -3121,23 +3133,23 @@
   }, {
     "range" : "18",
     "domain" : "17",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "173"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "172"
   }, {
     "range" : "18",
     "domain" : "87",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "174"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "173"
   }, {
-    "range" : "176",
+    "range" : "175",
     "domain" : "39",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "175"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "174"
   }, {
     "range" : "18",
     "domain" : "88",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "177"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "176"
   }, {
     "iri" : "https://www.w3.org/2019/wot/hypermedia#forContentType",
     "baseIri" : "https://www.w3.org/2019/wot/hypermedia",
@@ -3153,16 +3165,16 @@
     "label" : {
       "IRI-based" : "forContentType"
     },
-    "domain" : "11",
+    "domain" : "9",
     "comment" : {
-      "en" : "Used on Endpoint to state the media type of the request body, e.g. application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."
+      "en" : "Used on Endpoint to state the media type of the request body, e.g., application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."
     },
-    "attributes" : [ "external", "datatype" ],
-    "id" : "178"
+    "attributes" : [ "datatype", "external" ],
+    "id" : "177"
   }, {
     "iri" : "https://w3id.org/dedl#responseHttpBodySchema",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "181",
+    "range" : "180",
     "label" : {
       "IRI-based" : "responseHttpBodySchema",
       "en" : "responseHttpBodySchema"
@@ -3172,11 +3184,11 @@
       "en" : "Describes the structure of the body returned with a response."
     },
     "attributes" : [ "object" ],
-    "id" : "180"
+    "id" : "179"
   }, {
     "iri" : "https://w3id.org/dedl#requestHttpBodySchema",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "181",
+    "range" : "180",
     "label" : {
       "IRI-based" : "requestHttpBodySchema",
       "en" : "requestHttpBodySchema"
@@ -3186,7 +3198,7 @@
       "en" : "Describes the structure of the request body of an endpoint. The encoding of that body is stated separately via hctl:forContentType."
     },
     "attributes" : [ "object" ],
-    "id" : "182"
+    "id" : "181"
   }, {
     "iri" : "https://w3id.org/dedl#entity",
     "inverse" : "61",
@@ -3201,11 +3213,11 @@
       "en" : "Associates a Participant with a particular Entity in the data ecosystem."
     },
     "attributes" : [ "object" ],
-    "id" : "183"
+    "id" : "182"
   }, {
     "iri" : "https://w3id.org/dedl#policy",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "54",
+    "range" : "55",
     "label" : {
       "IRI-based" : "policy",
       "en" : "policy"
@@ -3215,11 +3227,25 @@
       "en" : "Links an Entity to a Policy governing its usage or access rights."
     },
     "attributes" : [ "object" ],
+    "id" : "183"
+  }, {
+    "iri" : "https://w3id.org/dedl#accessControlModel",
+    "baseIri" : "https://w3id.org/dedl",
+    "range" : "185",
+    "label" : {
+      "IRI-based" : "accessControlModel",
+      "en" : "accessControlModel"
+    },
+    "domain" : "55",
+    "comment" : {
+      "en" : "Associates a Policy with its AccessControlModel to define and enforce resource access rules."
+    },
+    "attributes" : [ "object" ],
     "id" : "184"
   }, {
     "iri" : "https://w3id.org/dedl#httpLocation",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "163",
+    "range" : "162",
     "label" : {
       "IRI-based" : "httpLocation",
       "en" : "httpLocation"
@@ -3229,40 +3255,26 @@
       "en" : "Indicates where in the HTTP request a parameter is placed. Body content is not covered here; it is described through requestHttpBodySchema."
     },
     "attributes" : [ "object" ],
-    "id" : "185"
-  }, {
-    "iri" : "https://w3id.org/dedl#accessControlModel",
-    "baseIri" : "https://w3id.org/dedl",
-    "range" : "187",
-    "label" : {
-      "IRI-based" : "accessControlModel",
-      "en" : "accessControlModel"
-    },
-    "domain" : "54",
-    "comment" : {
-      "en" : "Associates a Policy with its AccessControlModel to define and enforce resource access rules."
-    },
-    "attributes" : [ "object" ],
     "id" : "186"
   }, {
     "range" : "38",
     "domain" : "39",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "188"
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "187"
   }, {
     "iri" : "https://w3id.org/dedl#correspondsToDataProperty",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "158",
+    "range" : "99",
     "label" : {
       "IRI-based" : "correspondsToDataProperty",
       "en" : "correspondsToDataProperty"
     },
     "domain" : "67",
     "comment" : {
-      "en" : "Associates a BBO:DataResource with an expected Property in another vocabulary (e.g. schema:legalName)."
+      "en" : "Associates a BBO:DataResource with an expected property in another vocabulary (e.g., schema:legalName). The value is the IRI of that property; no range is stated, because rdf:Property cannot be used as a class in OWL 2 DL."
     },
     "attributes" : [ "object" ],
-    "id" : "189"
+    "id" : "188"
   }, {
     "iri" : "https://w3id.org/dedl#exposedBy",
     "inverse" : "28",
@@ -3274,10 +3286,10 @@
     },
     "domain" : "5",
     "comment" : {
-      "en" : "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g. an IdentityProvider) carry their own endpoints directly."
+      "en" : "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g., an IdentityProvider) carry their own endpoints directly."
     },
     "attributes" : [ "object" ],
-    "id" : "190"
+    "id" : "189"
   }, {
     "iri" : "https://w3id.org/dedl#status",
     "baseIri" : "https://w3id.org/dedl",
@@ -3290,8 +3302,8 @@
     "comment" : {
       "en" : "Associates TechnicalDataEcosystemElement with their current state-"
     },
-    "attributes" : [ "functional", "object" ],
-    "id" : "191"
+    "attributes" : [ "object", "functional" ],
+    "id" : "190"
   }, {
     "iri" : "https://w3id.org/dedl#identity",
     "baseIri" : "https://w3id.org/dedl",
@@ -3305,7 +3317,7 @@
       "en" : "Indicates the Identity belonging to an Entity."
     },
     "attributes" : [ "object" ],
-    "id" : "192"
+    "id" : "191"
   }, {
     "iri" : "https://w3id.org/dedl#source",
     "baseIri" : "https://w3id.org/dedl",
@@ -3319,11 +3331,11 @@
       "en" : "Where a mapped value is taken from; alternatively the value is fixed by constantValue or built by valueTemplate. Deliberately without rdfs:range: with mapsInput the source is a BBO:DataResource, with mapsOutput it is a field of the response schema. Since rdfs:range is an inference rule rather than a constraint, a union would only add uninformative type assertions, and the actual rule is conditional on the direction of the mapping. That rule belongs in SHACL."
     },
     "attributes" : [ "object" ],
-    "id" : "193"
+    "id" : "192"
   }, {
     "iri" : "https://w3id.org/dedl#authenticationRiskContext",
     "baseIri" : "https://w3id.org/dedl",
-    "range" : "179",
+    "range" : "178",
     "label" : {
       "IRI-based" : "authenticationRiskContext",
       "en" : "authenticationRiskContext"
@@ -3333,6 +3345,6 @@
       "en" : "Associates an Authenticator with contextual factors that influence authentication risk."
     },
     "attributes" : [ "object" ],
-    "id" : "194"
+    "id" : "193"
   } ]
 }

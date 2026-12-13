@@ -52,7 +52,7 @@ Install the Python dependencies with `pip install -r requirements.txt`.
 
 The documentation is generated with [WIDOCO](https://github.com/dgarijo/Widoco) 1.4.25. Introduction, references and namespace table are written by hand.
 
-Parts of the code and tests were developed with the assistance of Claude (Anthropic).
+Parts of the code and tests were developed with the assistance of Claude (Anthropic). The authors reviewed all of it and are responsible for the content.
 
 ## Citation
 
