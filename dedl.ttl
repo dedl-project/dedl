@@ -18,15 +18,15 @@
 @base <https://w3id.org/dedl#> .
 
 <https://w3id.org/dedl> rdf:type owl:Ontology ;
-                         dcterms:bibliographicCitation "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.0. https://w3id.org/dedl/1.0.0"@en ;
+                         dcterms:bibliographicCitation "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.1. https://w3id.org/dedl/1.0.1"@en ;
                          dcterms:abstract "DEDL-O is a reusable ontology for describing the technical architecture of data ecosystems, their processes and the connection between both. This integration layer states which process step calls which API endpoint and how data is mapped between them, which neither architecture nor process vocabularies can express on their own."@en ;
                          dcterms:created "2025-05-01"^^xsd:date ;
                          dcterms:creator <https://orcid.org/0009-0002-5632-5464> ,
                                          <https://orcid.org/0000-0001-5970-6954> ;
                          dcterms:description "An ontology for describing the technical architecture, processes and API integration of data ecosystems."@en ;
-                         dcterms:issued "2026-11-08"^^xsd:date ;
+                         dcterms:issued "2026-12-15"^^xsd:date ;
                          dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-                         dcterms:modified "2026-11-08"^^xsd:date ;
+                         dcterms:modified "2026-12-15"^^xsd:date ;
                          dcterms:publisher <https://www.mmi.rwth-aachen.de/> ;
                          dcterms:source <https://doi.org/10.1007/978-3-032-32026-1_7> ;
                          dcterms:title "Data Ecosystem Description Language Ontology (DEDL-O)"@en ;
@@ -35,10 +35,11 @@
                          vann:preferredNamespacePrefix "dedl" ;
                          vann:preferredNamespaceUri "https://w3id.org/dedl#" ;
                          rdfs:label "DEDL-O"@en ;
+                         owl:backwardCompatibleWith <https://w3id.org/dedl/1.0.0> ;
                          owl:incompatibleWith <https://w3id.org/dedl/0.1> ;
-                         owl:priorVersion <https://w3id.org/dedl/0.1> ;
-                         owl:versionIRI <https://w3id.org/dedl/1.0.0> ;
-                         owl:versionInfo "1.0.0" .
+                         owl:priorVersion <https://w3id.org/dedl/1.0.0> ;
+                         owl:versionIRI <https://w3id.org/dedl/1.0.1> ;
+                         owl:versionInfo "1.0.1" .
 
 <https://orcid.org/0000-0001-5970-6954> rdfs:label "Jiahang Chen" ;
                                         schema:affiliation <https://www.mmi.rwth-aachen.de/> ;

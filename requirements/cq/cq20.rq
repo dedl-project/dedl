@@ -1,4 +1,4 @@
-# CQ20 (Medium; UC2, case study)
+# CQ20 (Medium; UC2, Case study)
 # Which parameter values must be transformed before sending, e.g. base64url-encoded?
 # Answer: pairs (field, encoding)
 # Parameter: none.

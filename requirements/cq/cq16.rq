@@ -1,4 +1,4 @@
-# CQ16 (Medium; R13)
+# CQ16 (Medium; UC2, R13)
 # Which fields of the response of endpoint EP are read into which data of the process?
 # Answer: pairs (response field, data)
 # Parameter: ?EP is a result column; restrict it with a VALUES clause.

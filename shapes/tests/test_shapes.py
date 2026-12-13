@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 RWTH Aachen University, Institute for Man-Machine Interaction (MMI)
+# SPDX-License-Identifier: LGPL-3.0-or-later
 """Negative tests for the DEDL-O shapes.
 
 Usage:
@@ -60,7 +62,30 @@ MUTATIONS = [
      "INSERT DATA { ex:unused a BBO:DataResource . ex:fetch-in BBO:has_resourceInputRef ex:unused . }"),
     ("R2", "Violation", "declared input produced by a task",
      "INSERT DATA { ex:fetch-in BBO:has_resourceInputRef ex:access_token . }"),
-    ("R4b", "Violation", "bearer without Authorization header",
+    ("R3", "Violation", "condition reads an identifier that is not listed",
+     "DELETE DATA { ex:found BBO:body \"item_status = \\\"found\\\"\" . } ;"
+     "INSERT DATA { ex:found BBO:body \"item_status = \\\"found\\\" and item_id != null\" . }"),
+    ("R3", "Violation", "listed data resource missing from the condition",
+     "INSERT DATA { ex:found dedl:evaluatesDataResource ex:item . }"),
+    ("R4", "Violation", "path placeholder without path parameter",
+     "DELETE DATA { ex:read dedl:path \"/items/{itemId}\" . } ;"
+     "INSERT DATA { ex:read dedl:path \"/items/{itemId}/{version}\" . }"),
+    ("R4", "Violation", "path parameter without placeholder",
+     "DELETE DATA { ex:read dedl:path \"/items/{itemId}\" . } ;"
+     "INSERT DATA { ex:read dedl:path \"/items\" . }"),
+    ("R6", "Violation", "template without placeholder",
+     "DELETE DATA { ex:map-authorization dedl:valueTemplate \"Bearer {access_token}\" . } ;"
+     "INSERT DATA { ex:map-authorization dedl:valueTemplate \"Bearer token\" . }"),
+    ("R6", "Violation", "template placeholder for no inserted data resource",
+     "DELETE DATA { ex:map-authorization dedl:valueTemplate \"Bearer {access_token}\" . } ;"
+     "INSERT DATA { ex:map-authorization dedl:valueTemplate \"Bearer {access_token} {item_id}\" . }"),
+    ("R6", "Violation", "inserted data resource without placeholder",
+     "INSERT DATA { ex:map-authorization dedl:insertsDataResource ex:item_id . }"),
+    ("R6", "Violation", "inserted data resource not in the input set of the task",
+     "DELETE DATA { ex:map-authorization dedl:valueTemplate \"Bearer {access_token}\" . } ;"
+     "INSERT DATA { ex:map-authorization dedl:valueTemplate \"Bearer {access_token} {client_id}\" ;"
+     " dedl:insertsDataResource ex:client_id . }"),
+    ("R18", "Violation", "bearer without Authorization header",
      "DELETE DATA { ex:read-authorization dedl:httpLocation dedl:Header . } ;"
      "INSERT DATA { ex:read-authorization dedl:httpLocation dedl:Path . }"),
     ("R5", "Violation", "data resource in no set",

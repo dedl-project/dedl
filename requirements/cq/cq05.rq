@@ -1,6 +1,6 @@
 # CQ5 (High; UC1)
 # Which inputs does process P require, and which of them are optional?
-# Answer: list of data, each marked required or optional
+# Answer: list of the inputs of P, each marked required or optional
 # Parameter: ?P is a result column; restrict it with a VALUES clause.
 # Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
 PREFIX dedl:   <https://w3id.org/dedl#>

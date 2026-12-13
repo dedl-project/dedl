@@ -1,4 +1,4 @@
-# CQ8 (High; UC2, R7)
+# CQ8 (High; UC1, UC2, R7)
 # For each field of a request that service task ST sends (path, query, header or body), where does its value come from: data produced earlier, a constant, or a template?
 # Answer: per field exactly one of: data (with the task or process input it comes from), constant, template (with the data it inserts)
 # Parameter: ?ST is a result column; restrict it with a VALUES clause.

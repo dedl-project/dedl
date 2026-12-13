@@ -1,4 +1,4 @@
-# CQ9 (High; UC1, R4b, R16, case study)
+# CQ9 (High; UC1, UC2, R16, R18, Case study)
 # How does a service task authenticate when it calls endpoint EP: is authentication required, which scheme, and which data produced earlier carries the credential?
 # Answer: per call: required yes/no, scheme (e.g. Bearer), data that carries the credential
 # Parameter: ?EP is a result column; restrict it with a VALUES clause.

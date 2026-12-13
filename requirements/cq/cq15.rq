@@ -1,4 +1,4 @@
-# CQ15 (Medium; R10, case study)
+# CQ15 (Medium; UC2, R10, Case study)
 # Which media type and body structure does a request to endpoint EP need?
 # Answer: media type and list of body properties
 # Parameter: ?EP is a result column; restrict it with a VALUES clause.

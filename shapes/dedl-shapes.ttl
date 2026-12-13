@@ -16,9 +16,10 @@
 #
 # OWL restrictions in dedl.ttl do not reject an incomplete description (open
 # world). These shapes check a description under closed-world assumptions: the
-# statements S1-S7 and the check rules R1-R17 of the ORSD
-# (requirements/ORSD.md). R3, R4a and R6 compare text with edges and stay in a
-# script. Each node shape is named after the statement or rule it checks.
+# statements S1-S7 and the check rules R1-R18 of the ORSD
+# (requirements/ORSD.md). R3 reads the identifiers in FEEL conditions, which
+# needs a tokenizer, and is checked in Python by validate.py. Each node shape
+# is named after the statement or rule it checks.
 #
 # Validate with the ontology as extra graph, so that subclasses resolve:
 #     python shapes/validate.py description.jsonld
@@ -130,11 +131,11 @@ dedlsh:Entity a sh:NodeShape ;
 #    Check rules (ORSD Sect. 6b), SHACL Core
 #################################################################
 
-dedlsh:R4b a sh:NodeShape ;
-    rdfs:label "R4b" ;
+dedlsh:R18 a sh:NodeShape ;
+    rdfs:label "R18" ;
     rdfs:comment "Every endpoint with the bearer scheme has an Authorization header parameter."@en ;
     sh:targetClass dedl:Endpoint ;
-    sh:message "R4b: an endpoint with the bearer scheme has an Authorization header parameter"@en ;
+    sh:message "R18: an endpoint with the bearer scheme has an Authorization header parameter"@en ;
     sh:or (
         [ sh:not [ sh:property [ sh:path dedl:authenticationScheme ; sh:hasValue dedl:Bearer ] ] ]
         [ sh:property [
@@ -334,6 +335,85 @@ dedlsh:R2 a sh:NodeShape ;
                             BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
                 }
               )
+            }"""
+    ] .
+
+dedlsh:R4 a sh:NodeShape ;
+    rdfs:label "R4" ;
+    rdfs:comment "Every placeholder in the path of an endpoint has a path parameter of the same name, and every path parameter has a placeholder. A placeholder is counted by its opening brace."@en ;
+    sh:targetClass dedl:Endpoint ;
+    sh:sparql [
+        sh:message "R4: path parameter {?value} has no placeholder in the path"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:httpParameter ?parameter .
+              ?parameter dedl:httpLocation dedl:Path ;
+                         dedl:parameterName ?value .
+              OPTIONAL { $this dedl:path ?path . }
+              FILTER (!CONTAINS(COALESCE(STR(?path), ""), CONCAT("{", STR(?value), "}")))
+            }"""
+    ] , [
+        sh:message "R4: path {?value} has a placeholder without a path parameter of the same name"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:path ?value .
+              OPTIONAL {
+                $this dedl:httpParameter ?parameter .
+                ?parameter dedl:httpLocation dedl:Path ;
+                           dedl:parameterName ?name .
+                FILTER (CONTAINS(STR(?value), CONCAT("{", STR(?name), "}")))
+              }
+            }
+            GROUP BY $this ?value
+            HAVING (STRLEN(STR(?value)) - STRLEN(REPLACE(STR(?value), "[{]", "")) > COUNT(DISTINCT ?name))"""
+    ] .
+
+dedlsh:R6 a sh:NodeShape ;
+    rdfs:label "R6" ;
+    rdfs:comment "Every value template has placeholders, these match the data resources listed through insertsDataResource, and these are in the input set of the task. A placeholder names a data resource by the last segment of its IRI."@en ;
+    sh:targetClass dedl:ParameterMapping ;
+    sh:sparql [
+        sh:message "R6: template {?value} has no placeholder, a constant value fits instead"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:valueTemplate ?value .
+              FILTER (!CONTAINS(STR(?value), "{"))
+            }"""
+    ] , [
+        sh:message "R6: inserted data resource {?value} has no placeholder in a value template"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:insertsDataResource ?value .
+              OPTIONAL { $this dedl:valueTemplate ?template . }
+              FILTER (!CONTAINS(COALESCE(STR(?template), ""), CONCAT("{", REPLACE(STR(?value), "^.*[/#]", ""), "}")))
+            }"""
+    ] , [
+        sh:message "R6: template {?value} has a placeholder for no inserted data resource"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:valueTemplate ?value .
+              OPTIONAL {
+                $this dedl:insertsDataResource ?resource .
+                FILTER (CONTAINS(STR(?value), CONCAT("{", REPLACE(STR(?resource), "^.*[/#]", ""), "}")))
+              }
+            }
+            GROUP BY $this ?value
+            HAVING (STRLEN(STR(?value)) - STRLEN(REPLACE(STR(?value), "[{]", "")) > COUNT(DISTINCT ?resource))"""
+    ] , [
+        sh:message "R6: inserted data resource {?value} is not in the input set of the task"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              ?task dedl:mapsInput $this .
+              $this dedl:insertsDataResource ?value .
+              FILTER NOT EXISTS {
+                ?task BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              }
             }"""
     ] .
 

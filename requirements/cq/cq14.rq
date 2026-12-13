@@ -1,4 +1,4 @@
-# CQ14 (Medium; R2, case study)
+# CQ14 (Medium; UC2, R2, Case study)
 # On which data does gateway G decide, and which data is therefore needed although no task consumes it?
 # Answer: list of data, each with whether a task consumes it
 # Parameter: ?G is a result column; restrict it with a VALUES clause.

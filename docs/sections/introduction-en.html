@@ -21,7 +21,7 @@ DEDL-O, the Data Ecosystem Description Language Ontology, describes all three as
 <ul>
 <li><b>Architecture layer:</b> the technical elements of an ecosystem (<code>dedl:TechnicalDataEcosystemElement</code>
 with subclasses such as <code>dedl:API</code>, <code>dedl:IdentityProvider</code> or <code>dedl:Storage</code>),
-their directed dependencies (<code>dedl:dependsOn</code>) and who operates them (<code>dedl:operatedBy</code>).</li>
+their directed dependencies (<code>dedl:dependsOn</code>), who operates them (<code>dedl:operatedBy</code>) and the endpoints they expose (<code>dedl:Endpoint</code> with parameters and responses, <code>dedl:exposedBy</code>).</li>
 <li><b>Process layer:</b> processes, service tasks, gateways and sequence flows, reused from the BPMN-based ontology BBO
 (<code>dedl:Process</code> is a subclass of <code>BBO:Process</code>), with declared input and output sets.</li>
 <li><b>Integration layer:</b> which service task invokes which endpoint (<code>dedl:invokesEndpoint</code>) and how
@@ -33,7 +33,7 @@ The integration layer is constrained by the architecture layer: whoever executes
 component the process invokes. Validation rules that connect the layers in this way are part of the resource.
 </p>
 <p>
-DEDL-O 1.0.0 is not backward compatible with version 0.1; see the change log below. Terms that are no longer
+DEDL-O 1.0.x is not backward compatible with version 0.1; see the change log below. Terms that are no longer
 needed are marked as deprecated before they are removed.
 </p>
 <h3 id="infomodel" class="list">Relation to the DEDL information model</h3>

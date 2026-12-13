@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 RWTH Aachen University, Institute for Man-Machine Interaction (MMI)
+# SPDX-License-Identifier: LGPL-3.0-or-later
 """Quality checks for DEDL-O with OOPS!, FOOPS! and ROBOT (HermiT).
 
 Usage:
