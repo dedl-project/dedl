@@ -50,6 +50,9 @@ MUTATIONS = [
      "DELETE DATA { ex:eco dedl:participant ex:bob . ex:bob dedl:inDataEcosystem ex:eco . }"),
     ("S7", "Violation", "participant without name",
      "DELETE WHERE { ex:bob schema:name ?name . }"),
+    ("S8", "Violation", "technical element without specific type",
+     "DELETE DATA { ex:store a dedl:DataStorage . } ;"
+     "INSERT DATA { ex:store a dedl:TechnicalDataEcosystemElement . }"),
     ("Entity", "Violation", "entity without identity",
      "DELETE DATA { ex:alice-signer dedl:identity ex:alice-signer-id . }"),
     ("Entity", "Violation", "entity without policy",

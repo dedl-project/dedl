@@ -393,7 +393,7 @@ class Projector:
             step["successCriteria"] = [{"condition": " || ".join(f"$statusCode == {c}" for c in ok)}]
         else:
             step["successCriteria"] = [{"condition": "$statusCode >= 200 && $statusCode < 300"}]
-            warnings.append(f"{sid}: no 2xx response modelled; any 2xx counts as success")
+            warnings.append(f"{sid}: no 2xx response modeled; any 2xx counts as success")
 
         outputs = {}
         for m in sorted(self.all(task, DEDL.mapsOutput), key=str):

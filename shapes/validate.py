@@ -10,7 +10,7 @@ Each description is validated with pySHACL; dedl.ttl is passed as ontology
 graph, so that rdfs:subClassOf in DEDL-O resolves targets and sh:class. Rule R3
 reads the identifiers in FEEL conditions, which needs a tokenizer rather than a
 shape, and is checked here in Python. Results are grouped by the statement or
-rule they check (the rdfs:label of a shape, e.g. S1 or R14, or R3). Returns 0 if
+rule they check (the rdfs:label of a shape, e.g., S1 or R14, or R3). Returns 0 if
 no description has a violation (warnings are allowed), otherwise 1.
 
 Requires rdflib and pyshacl.

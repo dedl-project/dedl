@@ -1,7 +1,7 @@
 # A minimal description that satisfies every DEDL-O shape. test_shapes.py
 # breaks it in one place at a time and checks that the matching shape fires.
 #
-# Two organisations; Alice runs a client app and an identity provider, Bob a
+# Two organizations; Alice runs a client app and an identity provider, Bob a
 # data store. The process "Fetch an item" gets a token, reads an item with it
 # and ends at a gateway that decides on the item status.
 

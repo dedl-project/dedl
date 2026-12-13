@@ -16,7 +16,7 @@
 #
 # OWL restrictions in dedl.ttl do not reject an incomplete description (open
 # world). These shapes check a description under closed-world assumptions: the
-# statements S1-S7 and the check rules R1-R18 of the ORSD
+# statements S1-S8 and the check rules R1-R18 of the ORSD
 # (requirements/ORSD.md). R3 reads the identifiers in FEEL conditions, which
 # needs a tokenizer, and is checked in Python by validate.py. Each node shape
 # is named after the statement or rule it checks.
@@ -35,11 +35,12 @@ dedlsh: a owl:Ontology ;
         [ sh:prefix "dedl" ;   sh:namespace "https://w3id.org/dedl#"^^xsd:anyURI ] ,
         [ sh:prefix "BBO" ;    sh:namespace "https://www.irit.fr/recherches/MELODI/ontologies/BBO#"^^xsd:anyURI ] ,
         [ sh:prefix "js" ;     sh:namespace "https://www.w3.org/2019/wot/json-schema#"^^xsd:anyURI ] ,
-        [ sh:prefix "rdf" ;    sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
+        [ sh:prefix "rdf" ;    sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdfs" ;   sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
 
 
 #################################################################
-#    Statements (ORSD Sect. 7), SHACL Core
+#    Statements (ORSD Sect. 6b), SHACL Core except S8
 #################################################################
 
 dedlsh:S1 a sh:NodeShape ;
@@ -108,6 +109,22 @@ dedlsh:S7 a sh:NodeShape ;
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "S7: every data ecosystem, participant, technical element, endpoint, entity, policy and process has a name"@en
+    ] .
+
+dedlsh:S8 a sh:NodeShape ;
+    rdfs:label "S8" ;
+    rdfs:comment "Every technical element has a type more specific than TechnicalDataEcosystemElement, e.g., API or IdentityProvider. SHACL-SPARQL, so that new subclasses need no change of the shape."@en ;
+    sh:targetClass dedl:TechnicalDataEcosystemElement ;
+    sh:sparql [
+        sh:message "S8: technical element has no type more specific than TechnicalDataEcosystemElement, e.g., API or IdentityProvider"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this WHERE {
+              FILTER NOT EXISTS {
+                $this rdf:type ?type .
+                ?type rdfs:subClassOf+ dedl:TechnicalDataEcosystemElement .
+              }
+            }"""
     ] .
 
 dedlsh:Entity a sh:NodeShape ;

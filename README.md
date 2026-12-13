@@ -63,4 +63,4 @@ Parts of the code and tests were developed with the assistance of Claude (Anthro
 The DEDL vocabulary (`dedl.ttl`), its documentation, the SHACL shapes (`shapes/dedl-shapes.ttl`), the competency question queries (`requirements/cq/`) and the example descriptions are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [LICENSE](LICENSE).
 The Python code (all `.py` files, in `shapes/`, `quality/`, `arazzo/` and `scripts/`) is licensed under the [GNU Lesser General Public License v3.0 or later](https://www.gnu.org/licenses/lgpl-3.0.html), see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING); each file states this in an SPDX header.
 Copyright © 2026 RWTH Aachen University, Institute for Man-Machine Interaction (MMI). Authors: Lennart Klöpper, Jiahang Chen.
-Third-party components bundled with the generated documentation in `docs/resources/` and `docs/webvowl/` (e.g. jQuery, D3, WebVOWL) remain under their own licenses.
+Third-party components bundled with the generated documentation in `docs/resources/` and `docs/webvowl/` (e.g., jQuery, D3, WebVOWL) remain under their own licenses.
