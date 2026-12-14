@@ -1,6 +1,6 @@
 # CQ17 (High; UC1)
-# What does a new participant need to join ecosystem E: which processes it runs, which inputs it must provide itself, and which operators' endpoints it will call?
-# Answer: per process: own inputs and called operators
+# What does a new participant need to join ecosystem E: which processes it runs, which inputs it must provide itself, and which endpoints it will call and who operates them?
+# Answer: per process: own inputs and the operators of the called technical elements
 # Parameter: ?E is a result column; restrict it with a VALUES clause.
 # Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
 PREFIX dedl:   <https://w3id.org/dedl#>

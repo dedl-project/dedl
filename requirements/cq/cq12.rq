@@ -1,5 +1,5 @@
 # CQ12 (High; UC3)
-# Which processes are affected if technical element T changes or fails?
+# Which processes are affected if technical element T changes?
 # Answer: list of processes with the affected tasks
 # Parameter: ?T is a result column; restrict it with a VALUES clause.
 # Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
