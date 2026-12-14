@@ -1,0 +1,16 @@
+# CQ4 (Medium; UC1, UC5)
+# Which processes does data ecosystem E offer?
+# Answer: list of processes
+# Parameter: ?E is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?E ?P WHERE {
+  { ?E dedl:process ?P } UNION { ?P dedl:byDataEcosystem ?E }
+}
+ORDER BY ?E ?P

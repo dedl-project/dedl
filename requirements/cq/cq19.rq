@@ -1,0 +1,26 @@
+# CQ19 (Medium; UC4)
+# Which endpoints and technical elements are not used by any process?
+# Answer: list of endpoints and technical elements
+# Parameter: none.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?kind ?X WHERE {
+  {
+    ?X a/rdfs:subClassOf* dedl:Endpoint .
+    FILTER NOT EXISTS { ?task dedl:invokesEndpoint ?X }
+    BIND("endpoint" AS ?kind)
+  }
+  UNION
+  {
+    ?X a/rdfs:subClassOf* dedl:TechnicalDataEcosystemElement .
+    FILTER NOT EXISTS { ?task dedl:invokesEndpoint/dedl:exposedBy ?X }
+    BIND("technical element" AS ?kind)
+  }
+}
+ORDER BY ?kind ?X

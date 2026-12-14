@@ -2,3 +2,5 @@ myDocumentation/*
 .venv
 *.jar
 DEDL_published_paper.pdf
+quality/results/
+quality/tools/

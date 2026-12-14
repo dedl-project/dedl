@@ -1,0 +1,28 @@
+# CQ12 (High; UC3)
+# Which processes are affected if technical element T changes?
+# Answer: list of processes with the affected tasks
+# Parameter: ?T is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+
+# direct: a task calls an endpoint of T; otherwise ?via is the technical element
+# the task calls, which depends on T directly or transitively
+SELECT DISTINCT ?T ?P ?task ?via WHERE {
+  ?T a/rdfs:subClassOf* dedl:TechnicalDataEcosystemElement .
+  {
+    ?P BBO:has_flowElements ?task .
+    ?task dedl:invokesEndpoint/dedl:exposedBy ?T .
+    BIND("direct" AS ?via)
+  }
+  UNION
+  {
+    ?via dedl:dependsOn+ ?T .
+    ?P BBO:has_flowElements ?task .
+    ?task dedl:invokesEndpoint/dedl:exposedBy ?via .
+  }
+}
+ORDER BY ?T ?P ?task

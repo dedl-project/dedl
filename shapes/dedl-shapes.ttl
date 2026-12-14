@@ -1,0 +1,627 @@
+@prefix dedlsh: <https://w3id.org/dedl/shapes#> .
+@prefix dedl:   <https://w3id.org/dedl#> .
+@prefix didl:   <https://w3id.org/didl#> .
+@prefix BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#> .
+@prefix schema: <https://schema.org/> .
+@prefix js:     <https://www.w3.org/2019/wot/json-schema#> .
+@prefix hctl:   <https://www.w3.org/2019/wot/hypermedia#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# SHACL shapes for descriptions written with DEDL-O.
+#
+# OWL restrictions in dedl.ttl do not reject an incomplete description (open
+# world). These shapes check a description under closed-world assumptions: the
+# statements S1-S8 and the check rules R1-R18 of the ORSD
+# (requirements/ORSD.md). R3 reads the identifiers in FEEL conditions, which
+# needs a tokenizer, and is checked in Python by validate.py. Each node shape
+# is named after the statement or rule it checks.
+#
+# Validate with the ontology as extra graph, so that subclasses resolve:
+#     python shapes/validate.py description.jsonld
+# Relations that have an inverse in DEDL-O are accepted in either direction.
+
+dedlsh: a owl:Ontology ;
+    rdfs:label "DEDL-O shapes"@en ;
+    dcterms:description "SHACL shapes that check descriptions written with DEDL-O against the statements and check rules of its requirements specification."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0.1" ;
+    rdfs:seeAlso <https://w3id.org/dedl> ;
+    sh:declare
+        [ sh:prefix "dedl" ;   sh:namespace "https://w3id.org/dedl#"^^xsd:anyURI ] ,
+        [ sh:prefix "BBO" ;    sh:namespace "https://www.irit.fr/recherches/MELODI/ontologies/BBO#"^^xsd:anyURI ] ,
+        [ sh:prefix "js" ;     sh:namespace "https://www.w3.org/2019/wot/json-schema#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdf" ;    sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdfs" ;   sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+
+#################################################################
+#    Statements (ORSD Sect. 6b), SHACL Core except S8
+#################################################################
+
+dedlsh:S1 a sh:NodeShape ;
+    rdfs:label "S1" ;
+    rdfs:comment "Every technical element is operated by exactly one participant. Closed-world form of the OWL restriction on TechnicalDataEcosystemElement."@en ;
+    sh:targetClass dedl:TechnicalDataEcosystemElement ;
+    sh:property [
+        sh:path [ sh:alternativePath ( dedl:operatedBy [ sh:inversePath dedl:operates ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class dedl:Participant ;
+        sh:message "S1: a technical element is operated by exactly one participant"@en
+    ] .
+
+dedlsh:S2-ecosystem a sh:NodeShape ;
+    rdfs:label "S2" ;
+    rdfs:comment "Every data ecosystem has at least one participant, one process and one technical element."@en ;
+    sh:targetClass dedl:DataEcosystem ;
+    sh:property [
+        sh:path [ sh:alternativePath ( dedl:participant [ sh:inversePath dedl:inDataEcosystem ] ) ] ;
+        sh:qualifiedValueShape [ sh:class dedl:Participant ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "S2: a data ecosystem has at least one participant"@en
+    ] , [
+        sh:path [ sh:alternativePath ( dedl:process [ sh:inversePath dedl:byDataEcosystem ] ) ] ;
+        sh:qualifiedValueShape [ sh:class dedl:Process ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "S2: a data ecosystem has at least one process"@en
+    ] , [
+        sh:path [ sh:alternativePath ( dedl:technicalDataEcosystemElement [ sh:inversePath dedl:inDataEcosystem ] ) ] ;
+        sh:qualifiedValueShape [ sh:class dedl:TechnicalDataEcosystemElement ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "S2: a data ecosystem has at least one technical element"@en
+    ] .
+
+dedlsh:S2-element a sh:NodeShape ;
+    rdfs:label "S2" ;
+    rdfs:comment "Every participant and technical element belongs to a data ecosystem."@en ;
+    sh:targetClass dedl:DataEcosystemElement ;
+    sh:property [
+        sh:path [ sh:alternativePath ( dedl:inDataEcosystem
+                                       [ sh:inversePath dedl:dataEcosystemElement ]
+                                       [ sh:inversePath dedl:participant ]
+                                       [ sh:inversePath dedl:technicalDataEcosystemElement ] ) ] ;
+        sh:qualifiedValueShape [ sh:class dedl:DataEcosystem ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "S2: a participant or technical element belongs to a data ecosystem"@en
+    ] .
+
+dedlsh:S2-process a sh:NodeShape ;
+    rdfs:label "S2" ;
+    rdfs:comment "Every process belongs to a data ecosystem."@en ;
+    sh:targetClass dedl:Process ;
+    sh:property [
+        sh:path [ sh:alternativePath ( dedl:byDataEcosystem [ sh:inversePath dedl:process ] ) ] ;
+        sh:qualifiedValueShape [ sh:class dedl:DataEcosystem ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "S2: a process belongs to a data ecosystem"@en
+    ] .
+
+dedlsh:S7 a sh:NodeShape ;
+    rdfs:label "S7" ;
+    rdfs:comment "Every data ecosystem, participant, technical element, endpoint, entity, policy and process has a name."@en ;
+    sh:targetClass dedl:Base ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:message "S7: every data ecosystem, participant, technical element, endpoint, entity, policy and process has a name"@en
+    ] .
+
+dedlsh:S8 a sh:NodeShape ;
+    rdfs:label "S8" ;
+    rdfs:comment "Every technical element has a type more specific than TechnicalDataEcosystemElement, e.g., API or IdentityProvider. SHACL-SPARQL, so that new subclasses need no change of the shape."@en ;
+    sh:targetClass dedl:TechnicalDataEcosystemElement ;
+    sh:sparql [
+        sh:message "S8: technical element has no type more specific than TechnicalDataEcosystemElement, e.g., API or IdentityProvider"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this WHERE {
+              FILTER NOT EXISTS {
+                $this rdf:type ?type .
+                ?type rdfs:subClassOf+ dedl:TechnicalDataEcosystemElement .
+              }
+            }"""
+    ] .
+
+dedlsh:Entity a sh:NodeShape ;
+    rdfs:label "Entity" ;
+    rdfs:comment "Every entity has an identity and a policy. Closed-world form of the OWL restrictions on Entity."@en ;
+    sh:targetClass dedl:Entity ;
+    sh:property [
+        sh:path dedl:identity ;
+        sh:qualifiedValueShape [ sh:class didl:Identity ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "an entity has an identity"@en
+    ] , [
+        sh:path dedl:policy ;
+        sh:qualifiedValueShape [ sh:class dedl:Policy ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "an entity has a policy"@en
+    ] .
+
+
+#################################################################
+#    Check rules (ORSD Sect. 6b), SHACL Core
+#################################################################
+
+dedlsh:R18 a sh:NodeShape ;
+    rdfs:label "R18" ;
+    rdfs:comment "Every endpoint with the bearer scheme has an Authorization header parameter."@en ;
+    sh:targetClass dedl:Endpoint ;
+    sh:message "R18: an endpoint with the bearer scheme has an Authorization header parameter"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path dedl:authenticationScheme ; sh:hasValue dedl:Bearer ] ] ]
+        [ sh:property [
+            sh:path dedl:httpParameter ;
+            sh:qualifiedValueShape [
+                sh:property [ sh:path dedl:parameterName ; sh:hasValue "Authorization" ] ,
+                            [ sh:path dedl:httpLocation ; sh:hasValue dedl:Header ] ] ;
+            sh:qualifiedMinCount 1 ] ]
+    ) .
+
+dedlsh:R5 a sh:NodeShape ;
+    rdfs:label "R5" ;
+    rdfs:comment "Every data resource is in an input or output set (BBO)."@en ;
+    sh:targetClass BBO:DataResource ;
+    sh:property [
+        sh:path [ sh:inversePath [ sh:alternativePath ( BBO:has_resourceInputRef BBO:has_resourceOutputRef ) ] ] ;
+        sh:minCount 1 ;
+        sh:message "R5: a data resource is in an input or output set"@en
+    ] .
+
+dedlsh:R7-way a sh:NodeShape ;
+    rdfs:label "R7" ;
+    rdfs:comment "S4: every parameter mapping takes its value in exactly one way (source, constant or template) and has exactly one target."@en ;
+    sh:targetClass dedl:ParameterMapping ;
+    sh:message "R7/S4: a parameter mapping takes its value in exactly one way: source, constant or template"@en ;
+    sh:xone (
+        [ sh:property [ sh:path dedl:source ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path dedl:constantValue ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path dedl:valueTemplate ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    ) ;
+    sh:property [
+        sh:path dedl:target ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "R7: a parameter mapping has exactly one target"@en
+    ] .
+
+dedlsh:R7-task a sh:NodeShape ;
+    rdfs:label "R7" ;
+    rdfs:comment "Every parameter mapping belongs to exactly one task; constants and templates only fill request fields (mapsInput)."@en ;
+    sh:targetClass dedl:ParameterMapping ;
+    sh:property [
+        sh:path [ sh:inversePath [ sh:alternativePath ( dedl:mapsInput dedl:mapsOutput ) ] ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "R7: a parameter mapping belongs to exactly one task"@en
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path dedl:constantValue ; sh:maxCount 0 ] ,
+                      [ sh:path dedl:valueTemplate ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path [ sh:inversePath dedl:mapsOutput ] ; sh:maxCount 0 ] ]
+    ) ;
+    sh:message "R7: constants and templates only fill request fields (mapsInput)"@en .
+
+dedlsh:R10 a sh:NodeShape ;
+    rdfs:label "R10" ;
+    rdfs:comment "Every endpoint with a request body states its content type."@en ;
+    sh:targetClass dedl:Endpoint ;
+    sh:message "R10: an endpoint with a request body states its content type (hctl:forContentType)"@en ;
+    sh:or (
+        [ sh:property [ sh:path dedl:requestHttpBodySchema ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path hctl:forContentType ; sh:minCount 1 ] ]
+    ) .
+
+dedlsh:R11-task a sh:NodeShape ;
+    rdfs:label "R11" ;
+    rdfs:comment "S3: every service task invokes exactly one endpoint."@en ;
+    sh:targetClass BBO:ServiceTask ;
+    sh:property [
+        sh:path dedl:invokesEndpoint ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class dedl:Endpoint ;
+        sh:message "R11/S3: a service task invokes exactly one endpoint"@en
+    ] .
+
+dedlsh:R11-endpoint a sh:NodeShape ;
+    rdfs:label "R11" ;
+    rdfs:comment "S3: every endpoint is exposed by exactly one technical element."@en ;
+    sh:targetClass dedl:Endpoint ;
+    sh:property [
+        sh:path [ sh:alternativePath ( dedl:exposedBy [ sh:inversePath dedl:endpoint ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class dedl:TechnicalDataEcosystemElement ;
+        sh:message "R11/S3: an endpoint is exposed by exactly one technical element"@en
+    ] .
+
+dedlsh:R16 a sh:NodeShape ;
+    rdfs:label "R16" ;
+    rdfs:comment "Every endpoint states whether it requires authentication; if so, it has exactly one scheme, if not, neither scheme nor protocol."@en ;
+    sh:targetClass dedl:Endpoint ;
+    sh:property [
+        sh:path dedl:authenticationRequired ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "R16: an endpoint states whether it requires authentication"@en
+    ] ;
+    sh:message "R16: with authentication exactly one scheme, without it neither scheme nor protocol"@en ;
+    sh:or (
+        [ sh:property [ sh:path dedl:authenticationRequired ; sh:hasValue true ] ,
+                      [ sh:path dedl:authenticationScheme ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path dedl:authenticationRequired ; sh:hasValue false ] ,
+                      [ sh:path dedl:authenticationScheme ; sh:maxCount 0 ] ,
+                      [ sh:path dedl:authenticationProtocol ; sh:maxCount 0 ] ]
+    ) .
+
+dedlsh:R17-events a sh:NodeShape ;
+    rdfs:label "R17" ;
+    rdfs:comment "Every process has a start and an end event."@en ;
+    sh:targetSubjectsOf BBO:has_flowElements ;
+    sh:property [
+        sh:path BBO:has_flowElements ;
+        sh:qualifiedValueShape [ sh:class BBO:StartEvent ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "R17: a process has a start event"@en
+    ] , [
+        sh:path BBO:has_flowElements ;
+        sh:qualifiedValueShape [ sh:class BBO:EndEvent ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "R17: a process has an end event"@en
+    ] .
+
+
+#################################################################
+#    Check rules (ORSD Sect. 6b), SHACL-SPARQL
+#
+#    "Later" means reachable along sequence flows:
+#    ((^BBO:has_sourceRef|BBO:has_outgoing)/BBO:has_targetRef)+
+#    A condition on a flow is evaluated at the element the flow leaves.
+#################################################################
+
+dedlsh:R1 a sh:NodeShape ;
+    rdfs:label "R1" ;
+    rdfs:comment "S6: for every process, some technical element depends on every technical element whose endpoints the process calls."@en ;
+    sh:targetSubjectsOf BBO:has_flowElements ;
+    sh:sparql [
+        sh:message "R1/S6: no technical element depends on all technical elements the process calls"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this WHERE {
+              $this BBO:has_flowElements ?anyElement .
+              FILTER NOT EXISTS {
+                ?candidate dedl:dependsOn ?anyDependency .
+                FILTER NOT EXISTS {
+                  $this BBO:has_flowElements/dedl:invokesEndpoint/dedl:exposedBy ?called .
+                  FILTER NOT EXISTS { ?candidate dedl:dependsOn ?called }
+                }
+              }
+            }"""
+    ] .
+
+dedlsh:R2 a sh:NodeShape ;
+    rdfs:label "R2" ;
+    rdfs:comment "The declared inputs of a process are exactly the data its tasks and gateways use but no task produces."@en ;
+    sh:targetSubjectsOf BBO:has_flowElements ;
+    sh:sparql [
+        sh:message "R2: {?value} is used in the process but no task produces it, and it is not a declared input"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+              {
+                $this BBO:has_flowElements ?task .
+                ?task a BBO:ServiceTask ;
+                      BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              } UNION {
+                $this BBO:has_flowElements/BBO:has_outgoing? ?flow .
+                ?flow BBO:has_conditionExpression/dedl:evaluatesDataResource ?value .
+              }
+              FILTER NOT EXISTS { $this BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value }
+              FILTER NOT EXISTS {
+                $this BBO:has_flowElements ?producer .
+                ?producer a BBO:ServiceTask ;
+                          BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
+              }
+            }"""
+    ] , [
+        sh:message "R2: declared input {?value} is not used by any task or gateway, or a task produces it"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+              $this BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              FILTER (
+                NOT EXISTS {
+                  $this BBO:has_flowElements ?task .
+                  ?task a BBO:ServiceTask ;
+                        BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+                }
+                && NOT EXISTS {
+                  $this BBO:has_flowElements/BBO:has_outgoing? ?flow .
+                  ?flow BBO:has_conditionExpression/dedl:evaluatesDataResource ?value .
+                }
+                || EXISTS {
+                  $this BBO:has_flowElements ?producer .
+                  ?producer a BBO:ServiceTask ;
+                            BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
+                }
+              )
+            }"""
+    ] .
+
+dedlsh:R4 a sh:NodeShape ;
+    rdfs:label "R4" ;
+    rdfs:comment "Every placeholder in the path of an endpoint has a path parameter of the same name, and every path parameter has a placeholder. A placeholder is counted by its opening brace."@en ;
+    sh:targetClass dedl:Endpoint ;
+    sh:sparql [
+        sh:message "R4: path parameter {?value} has no placeholder in the path"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:httpParameter ?parameter .
+              ?parameter dedl:httpLocation dedl:Path ;
+                         dedl:parameterName ?value .
+              OPTIONAL { $this dedl:path ?path . }
+              FILTER (!CONTAINS(COALESCE(STR(?path), ""), CONCAT("{", STR(?value), "}")))
+            }"""
+    ] , [
+        sh:message "R4: path {?value} has a placeholder without a path parameter of the same name"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:path ?value .
+              OPTIONAL {
+                $this dedl:httpParameter ?parameter .
+                ?parameter dedl:httpLocation dedl:Path ;
+                           dedl:parameterName ?name .
+                FILTER (CONTAINS(STR(?value), CONCAT("{", STR(?name), "}")))
+              }
+            }
+            GROUP BY $this ?value
+            HAVING (STRLEN(STR(?value)) - STRLEN(REPLACE(STR(?value), "[{]", "")) > COUNT(DISTINCT ?name))"""
+    ] .
+
+dedlsh:R6 a sh:NodeShape ;
+    rdfs:label "R6" ;
+    rdfs:comment "Every value template has placeholders, these match the data resources listed through insertsDataResource, and these are in the input set of the task. A placeholder names a data resource by the last segment of its IRI."@en ;
+    sh:targetClass dedl:ParameterMapping ;
+    sh:sparql [
+        sh:message "R6: template {?value} has no placeholder, a constant value fits instead"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:valueTemplate ?value .
+              FILTER (!CONTAINS(STR(?value), "{"))
+            }"""
+    ] , [
+        sh:message "R6: inserted data resource {?value} has no placeholder in a value template"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:insertsDataResource ?value .
+              OPTIONAL { $this dedl:valueTemplate ?template . }
+              FILTER (!CONTAINS(COALESCE(STR(?template), ""), CONCAT("{", REPLACE(STR(?value), "^.*[/#]", ""), "}")))
+            }"""
+    ] , [
+        sh:message "R6: template {?value} has a placeholder for no inserted data resource"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:valueTemplate ?value .
+              OPTIONAL {
+                $this dedl:insertsDataResource ?resource .
+                FILTER (CONTAINS(STR(?value), CONCAT("{", REPLACE(STR(?resource), "^.*[/#]", ""), "}")))
+              }
+            }
+            GROUP BY $this ?value
+            HAVING (STRLEN(STR(?value)) - STRLEN(REPLACE(STR(?value), "[{]", "")) > COUNT(DISTINCT ?resource))"""
+    ] , [
+        sh:message "R6: inserted data resource {?value} is not in the input set of the task"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              ?task dedl:mapsInput $this .
+              $this dedl:insertsDataResource ?value .
+              FILTER NOT EXISTS {
+                ?task BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              }
+            }"""
+    ] .
+
+dedlsh:R8 a sh:NodeShape ;
+    rdfs:label "R8" ;
+    rdfs:comment "A call is complete: the task fills every parameter and every required request field of the endpoint it invokes."@en ;
+    sh:targetClass BBO:ServiceTask ;
+    sh:sparql [
+        sh:message "R8: parameter {?value} of the invoked endpoint is not filled"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:invokesEndpoint/dedl:httpParameter ?value .
+              FILTER NOT EXISTS { $this dedl:mapsInput/dedl:target ?value }
+            }"""
+    ] , [
+        sh:message "R8: required request field {?value} is not filled"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:invokesEndpoint/dedl:requestHttpBodySchema ?schema .
+              ?schema js:required ?value .
+              FILTER NOT EXISTS { $this dedl:mapsInput/dedl:target ?schema }
+              FILTER NOT EXISTS { $this dedl:mapsInput/dedl:target ?value }
+            }"""
+    ] .
+
+dedlsh:R9 a sh:NodeShape ;
+    rdfs:label "R9" ;
+    rdfs:comment "No result runs into nothing: every output of a task is used by a later task or condition, or returned by the process. A warning, since a description may leave out what a technical element does internally."@en ;
+    sh:targetClass BBO:ServiceTask ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "R9: {?value} is neither used later nor returned by the process"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+              ?process BBO:has_flowElements $this .
+              $this BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
+              FILTER NOT EXISTS { ?process BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value }
+              FILTER NOT EXISTS {
+                $this ((^BBO:has_sourceRef|BBO:has_outgoing)/BBO:has_targetRef)+ ?reader .
+                ?reader BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              }
+              FILTER NOT EXISTS {
+                $this ((^BBO:has_sourceRef|BBO:has_outgoing)/BBO:has_targetRef)* ?decider .
+                ?decider ^BBO:has_sourceRef|BBO:has_outgoing ?flow .
+                ?flow BBO:has_conditionExpression/dedl:evaluatesDataResource ?value .
+              }
+            }"""
+    ] .
+
+dedlsh:R12 a sh:NodeShape ;
+    rdfs:label "R12" ;
+    rdfs:comment "Mappings match the invoked endpoint: input mappings fill fields of its request, output mappings read fields of one of its responses."@en ;
+    sh:targetClass BBO:ServiceTask ;
+    sh:sparql [
+        sh:message "R12: input mapping target {?value} is not part of the request of the invoked endpoint"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:mapsInput/dedl:target ?value .
+              FILTER NOT EXISTS {
+                $this dedl:invokesEndpoint/(dedl:httpParameter|(dedl:requestHttpBodySchema/(js:properties|js:items)*)) ?value .
+              }
+            }"""
+    ] , [
+        sh:message "R12: output mapping source {?value} is not part of a response of the invoked endpoint"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:mapsOutput/dedl:source ?value .
+              FILTER NOT EXISTS {
+                $this dedl:invokesEndpoint/dedl:httpResponse/dedl:responseHttpBodySchema/(js:properties|js:items)* ?value .
+              }
+            }"""
+    ] .
+
+dedlsh:R13 a sh:NodeShape ;
+    rdfs:label "R13" ;
+    rdfs:comment "The input and output sets of every task contain exactly the data its parameter mappings read and write."@en ;
+    sh:targetClass BBO:ServiceTask ;
+    sh:sparql [
+        sh:message "R13: {?value} is in the input set but no input mapping reads it"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              FILTER NOT EXISTS { $this dedl:mapsInput/(dedl:source|dedl:insertsDataResource) ?value }
+            }"""
+    ] , [
+        sh:message "R13: an input mapping reads {?value}, which is not in the input set"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:mapsInput/(dedl:source|dedl:insertsDataResource) ?value .
+              FILTER NOT EXISTS { $this BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value }
+            }"""
+    ] , [
+        sh:message "R13: {?value} is in the output set but no output mapping writes it"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
+              FILTER NOT EXISTS { $this dedl:mapsOutput/dedl:target ?value }
+            }"""
+    ] , [
+        sh:message "R13: an output mapping writes {?value}, which is not in the output set"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dedl:mapsOutput/dedl:target ?value .
+              FILTER NOT EXISTS { $this BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value }
+            }"""
+    ] .
+
+dedlsh:R14 a sh:NodeShape ;
+    rdfs:label "R14" ;
+    rdfs:comment "S5: a task or gateway uses data produced in the process only after a task that produces it, unless it is an input of the process."@en ;
+    sh:targetSubjectsOf BBO:has_flowElements ;
+    sh:sparql [
+        sh:message "R14/S5: {?reader} uses {?value} before a task produces it"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT DISTINCT $this ?value ?reader WHERE {
+              $this BBO:has_flowElements ?producer , ?reader .
+              ?producer a BBO:ServiceTask ;
+                        BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
+              FILTER NOT EXISTS { $this BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value }
+              {
+                ?reader a BBO:ServiceTask ;
+                        BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value .
+              } UNION {
+                ?reader ^BBO:has_sourceRef|BBO:has_outgoing ?flow .
+                ?flow BBO:has_conditionExpression/dedl:evaluatesDataResource ?value .
+              }
+              FILTER NOT EXISTS {
+                $this BBO:has_flowElements ?earlier .
+                ?earlier a BBO:ServiceTask ;
+                         BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value ;
+                         ((^BBO:has_sourceRef|BBO:has_outgoing)/BBO:has_targetRef)+ ?reader .
+              }
+            }"""
+    ] .
+
+dedlsh:R15 a sh:NodeShape ;
+    rdfs:label "R15" ;
+    rdfs:comment "Every declared output of a process is produced by one of its tasks or passed through from its inputs."@en ;
+    sh:targetSubjectsOf BBO:has_flowElements ;
+    sh:sparql [
+        sh:message "R15: declared output {?value} is produced by no task and is no input"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+              $this BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value .
+              FILTER NOT EXISTS { $this BBO:has_flowElements/BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?value }
+              FILTER NOT EXISTS { $this BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?value }
+            }"""
+    ] .
+
+dedlsh:R17-paths a sh:NodeShape ;
+    rdfs:label "R17" ;
+    rdfs:comment "A process is connected: every element is reachable from a start event, and an end event is reachable from it."@en ;
+    sh:targetSubjectsOf BBO:has_flowElements ;
+    sh:sparql [
+        sh:message "R17: {?value} is not reachable from a start event"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this BBO:has_flowElements ?value .
+              FILTER NOT EXISTS { ?value a BBO:SequenceFlow }
+              FILTER EXISTS { $this BBO:has_flowElements/rdf:type BBO:StartEvent }
+              FILTER NOT EXISTS {
+                $this BBO:has_flowElements ?start .
+                ?start a BBO:StartEvent ;
+                       ((^BBO:has_sourceRef|BBO:has_outgoing)/BBO:has_targetRef)* ?value .
+              }
+            }"""
+    ] , [
+        sh:message "R17: no path leads from {?value} to an end event"@en ;
+        sh:prefixes dedlsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this BBO:has_flowElements ?value .
+              FILTER NOT EXISTS { ?value a BBO:SequenceFlow }
+              FILTER NOT EXISTS { ?value a BBO:EndEvent }
+              FILTER EXISTS { $this BBO:has_flowElements/rdf:type BBO:EndEvent }
+              FILTER NOT EXISTS {
+                $this BBO:has_flowElements ?end .
+                ?end a BBO:EndEvent .
+                ?value ((^BBO:has_sourceRef|BBO:has_outgoing)/BBO:has_targetRef)+ ?end .
+              }
+            }"""
+    ] .

@@ -14,27 +14,32 @@
 @prefix jsonschema: <https://www.w3.org/2019/wot/json-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @base <https://w3id.org/dedl#> .
 
 <https://w3id.org/dedl> rdf:type owl:Ontology ;
-                         dcterms:bibliographicCitation "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.0. https://w3id.org/dedl/1.0.0"@en ;
+                         dcterms:bibliographicCitation "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.1. https://w3id.org/dedl/1.0.1"@en ;
                          dcterms:abstract "DEDL-O is a reusable ontology for describing the technical architecture of data ecosystems, their processes and the connection between both. This integration layer states which process step calls which API endpoint and how data is mapped between them, which neither architecture nor process vocabularies can express on their own."@en ;
                          dcterms:created "2025-05-01"^^xsd:date ;
                          dcterms:creator <https://orcid.org/0009-0002-5632-5464> ,
                                          <https://orcid.org/0000-0001-5970-6954> ;
                          dcterms:description "An ontology for describing the technical architecture, processes and API integration of data ecosystems."@en ;
-                         dcterms:issued "2026-11-08"^^xsd:date ;
+                         dcterms:issued "2026-12-15"^^xsd:date ;
                          dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-                         dcterms:modified "2026-11-08"^^xsd:date ;
+                         dcterms:modified "2026-12-15"^^xsd:date ;
                          dcterms:publisher <https://www.mmi.rwth-aachen.de/> ;
+                         dcterms:source <https://doi.org/10.1007/978-3-032-32026-1_7> ;
                          dcterms:title "Data Ecosystem Description Language Ontology (DEDL-O)"@en ;
+                         bibo:doi "10.5281/zenodo.24052637" ;
+                         bibo:status "Released"@en ;
                          vann:preferredNamespacePrefix "dedl" ;
                          vann:preferredNamespaceUri "https://w3id.org/dedl#" ;
                          rdfs:label "DEDL-O"@en ;
+                         owl:backwardCompatibleWith <https://w3id.org/dedl/1.0.0> ;
                          owl:incompatibleWith <https://w3id.org/dedl/0.1> ;
-                         owl:priorVersion <https://w3id.org/dedl/0.1> ;
-                         owl:versionIRI <https://w3id.org/dedl/1.0.0> ;
-                         owl:versionInfo "1.0.0" .
+                         owl:priorVersion <https://w3id.org/dedl/1.0.0> ;
+                         owl:versionIRI <https://w3id.org/dedl/1.0.1> ;
+                         owl:versionInfo "1.0.1" .
 
 <https://orcid.org/0000-0001-5970-6954> rdfs:label "Jiahang Chen" ;
                                         schema:affiliation <https://www.mmi.rwth-aachen.de/> ;
@@ -86,8 +91,20 @@ dcterms:modified rdf:type owl:AnnotationProperty .
 dcterms:publisher rdf:type owl:AnnotationProperty .
 
 
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+
 ###  http://purl.org/dc/terms/title
 dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/doi
+bibo:doi rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+bibo:status rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/vocab/vann/preferredNamespacePrefix
@@ -130,7 +147,7 @@ dedl:authenticationFactor rdf:type owl:ObjectProperty ;
 dedl:authenticationPattern rdf:type owl:ObjectProperty ;
                            rdfs:domain dedl:Authenticator ;
                            rdfs:range dedl:AuthenticationPattern ;
-                           rdfs:comment "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g. one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."@en ;
+                           rdfs:comment "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g., one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."@en ;
                            rdfs:label "authenticationPattern"@en .
 
 
@@ -154,7 +171,7 @@ dedl:authenticationRiskContext rdf:type owl:ObjectProperty ;
 dedl:authenticationScheme rdf:type owl:ObjectProperty ;
                           rdfs:domain dedl:Endpoint ;
                           rdfs:range dedl:AuthenticationScheme ;
-                          rdfs:comment "Specifies how the credentials are carried when calling the endpoint, e.g. as a bearer token."@en ;
+                          rdfs:comment "Specifies how the credentials are carried when calling the endpoint, e.g., as a bearer token."@en ;
                           rdfs:label "authenticationScheme"@en .
 
 
@@ -170,7 +187,7 @@ dedl:authorizationArchitecture rdf:type owl:ObjectProperty ;
 dedl:authorizationPattern rdf:type owl:ObjectProperty ;
                           rdfs:domain dedl:Authorizator ;
                           rdfs:range dedl:AuthorizationPattern ;
-                          rdfs:comment "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g. poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."@en ;
+                          rdfs:comment "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g., poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."@en ;
                           rdfs:label "authorizationPattern"@en .
 
 
@@ -195,8 +212,7 @@ dedl:composedOf rdf:type owl:ObjectProperty ;
 ###  https://w3id.org/dedl#correspondsToDataProperty
 dedl:correspondsToDataProperty rdf:type owl:ObjectProperty ;
                                rdfs:domain BBO:DataResource ;
-                               rdfs:range rdf:Property ;
-                               rdfs:comment "Associates a BBO:DataResource with an expected Property in another vocabulary (e.g. schema:legalName)."@en ;
+                               rdfs:comment "Associates a BBO:DataResource with an expected property in another vocabulary (e.g., schema:legalName). The value is the IRI of that property; no range is stated, because rdf:Property cannot be used as a class in OWL 2 DL."@en ;
                                rdfs:label "correspondsToDataProperty"@en .
 
 
@@ -204,7 +220,7 @@ dedl:correspondsToDataProperty rdf:type owl:ObjectProperty ;
 dedl:correspondsToThing rdf:type owl:ObjectProperty ;
                         rdfs:domain BBO:DataResource ;
                         rdfs:range owl:Thing ;
-                        rdfs:comment "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g. vc:VerifiableCredential)."@en ;
+                        rdfs:comment "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g., vc:VerifiableCredential)."@en ;
                         rdfs:label "correspondsToThing"@en .
 
 
@@ -213,7 +229,7 @@ dedl:dataEcosystemElement rdf:type owl:ObjectProperty ;
                           owl:inverseOf dedl:inDataEcosystem ;
                           rdfs:domain dedl:DataEcosystem ;
                           rdfs:range dedl:DataEcosystemElement ;
-                          rdfs:comment "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialised by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."@en ;
+                          rdfs:comment "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialized by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."@en ;
                           rdfs:label "dataEcosystemElement"@en .
 
 
@@ -221,7 +237,7 @@ dedl:dataEcosystemElement rdf:type owl:ObjectProperty ;
 dedl:dependsOn rdf:type owl:ObjectProperty ;
                rdfs:domain dedl:TechnicalDataEcosystemElement ;
                rdfs:range dedl:TechnicalDataEcosystemElement ;
-               rdfs:comment "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfil its function, e.g. by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g. DataStorage, IdentityProvider). How it is realised, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modelled in detail."@en ;
+               rdfs:comment "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfill its function, e.g., by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g., DataStorage, IdentityProvider). How it is realized, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modeled in detail."@en ;
                rdfs:label "dependsOn"@en .
 
 
@@ -255,7 +271,7 @@ dedl:exposedBy rdf:type owl:ObjectProperty ;
                owl:inverseOf dedl:endpoint ;
                rdfs:domain dedl:Endpoint ;
                rdfs:range dedl:TechnicalDataEcosystemElement ;
-               rdfs:comment "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g. an IdentityProvider) carry their own endpoints directly."@en ;
+               rdfs:comment "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g., an IdentityProvider) carry their own endpoints directly."@en ;
                rdfs:label "exposedBy"@en .
 
 
@@ -352,7 +368,7 @@ dedl:operatedBy rdf:type owl:ObjectProperty ;
                 owl:inverseOf dedl:operates ;
                 rdfs:domain dedl:TechnicalDataEcosystemElement ;
                 rdfs:range dedl:Participant ;
-                rdfs:comment "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g. a cloud hoster) is not the operator in this sense."@en ;
+                rdfs:comment "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g., a cloud hoster) is not the operator in this sense."@en ;
                 rdfs:label "operatedBy"@en ;
                 rdfs:seeAlso ids:maintainer .
 
@@ -370,7 +386,7 @@ dedl:operator rdf:type owl:ObjectProperty ;
               rdfs:subPropertyOf dedl:participant ;
               rdfs:domain dedl:DataEcosystem ;
               rdfs:range dedl:Participant ;
-              rdfs:comment "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g. setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."@en ;
+              rdfs:comment "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g., setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."@en ;
               rdfs:label "operator"@en .
 
 
@@ -493,7 +509,7 @@ dedl:uses rdf:type owl:ObjectProperty ;
 dedl:valueEncoding rdf:type owl:ObjectProperty ;
                    rdfs:domain dedl:HttpParameter ;
                    rdfs:range dedl:ParameterEncoding ;
-                   rdfs:comment "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g. base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."@en ;
+                   rdfs:comment "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g., base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."@en ;
                    rdfs:label "valueEncoding"@en .
 
 
@@ -520,7 +536,7 @@ schema:httpMethod rdf:type owl:DatatypeProperty .
 ###  https://www.w3.org/2019/wot/hypermedia#forContentType
 hctl:forContentType rdf:type owl:DatatypeProperty ;
                     rdfs:isDefinedBy <https://www.w3.org/2019/wot/hypermedia> ;
-                    rdfs:comment "Used on Endpoint to state the media type of the request body, e.g. application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."@en .
+                    rdfs:comment "Used on Endpoint to state the media type of the request body, e.g., application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."@en .
 
 
 ###  https://www.w3.org/2019/wot/json-schema#propertyName
@@ -545,7 +561,7 @@ dedl:authenticationRequired rdf:type owl:DatatypeProperty ;
 dedl:constantValue rdf:type owl:DatatypeProperty ;
                    rdfs:domain dedl:ParameterMapping ;
                    rdfs:range rdfs:Literal ;
-                   rdfs:comment "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g. string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."@en ;
+                   rdfs:comment "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g., string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."@en ;
                    rdfs:label "constantValue"@en .
 
 
@@ -561,7 +577,7 @@ dedl:containerImage rdf:type owl:DatatypeProperty ;
 dedl:parameterName rdf:type owl:DatatypeProperty ;
                    rdfs:domain dedl:HttpParameter ;
                    rdfs:range xsd:string ;
-                   rdfs:comment "Literal name of an HttpParameter as it appears in the request, i.e. the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."@en ;
+                   rdfs:comment "Literal name of an HttpParameter as it appears in the request, i.e., the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."@en ;
                    rdfs:label "parameterName"@en .
 
 
@@ -578,7 +594,7 @@ dedl:path rdf:type owl:DatatypeProperty ;
 dedl:statusCode rdf:type owl:DatatypeProperty ;
                 rdfs:domain dedl:HttpResponse ;
                 rdfs:range xsd:integer ;
-                rdfs:comment "HTTP status code of a response, e.g. 201 or 404."@en ;
+                rdfs:comment "HTTP status code of a response, e.g., 201 or 404."@en ;
                 rdfs:label "statusCode"@en .
 
 
@@ -593,10 +609,6 @@ dedl:valueTemplate rdf:type owl:DatatypeProperty ;
 #################################################################
 #    Classes
 #################################################################
-
-###  http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
-rdf:Property rdf:type owl:Class .
-
 
 ###  https://schema.org/EntryPoint
 schema:EntryPoint rdf:type owl:Class .
@@ -613,7 +625,7 @@ schema:Person rdf:type owl:Class .
 ###  https://w3id.org/dedl#API
 dedl:API rdf:type owl:Class ;
          rdfs:subClassOf dedl:Interface ;
-         rdfs:comment "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g. IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."@en ;
+         rdfs:comment "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g., IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."@en ;
          rdfs:label "API"@en .
 
 
@@ -646,7 +658,7 @@ dedl:Authentication rdf:type owl:Class ;
 
 ###  https://w3id.org/dedl#AuthenticationFactor
 dedl:AuthenticationFactor rdf:type owl:Class ;
-                          rdfs:comment "An element used to verify the identity of a user or entity (e.g. password, token, biometrics)."@en ;
+                          rdfs:comment "An element used to verify the identity of a user or entity (e.g., password, token, biometrics)."@en ;
                           rdfs:label "AuthenticationFactor"@en .
 
 
@@ -833,7 +845,7 @@ dedl:DataStoring rdf:type owl:Class ;
 
 ###  https://w3id.org/dedl#Decision
 dedl:Decision rdf:type owl:Class ;
-              rdfs:comment "An outcome regarding an authorization request, e.g. Allow or Deny."@en ;
+              rdfs:comment "An outcome regarding an authorization request, e.g., Allow or Deny."@en ;
               rdfs:label "Decision"@en .
 
 
@@ -857,7 +869,7 @@ dedl:Entity rdf:type owl:Class ;
                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                               owl:onClass dedl:Policy
                             ] ;
-            rdfs:comment "Any identifiable object of a participant within the data ecosystem, e.g. a device or digital resource."@en ;
+            rdfs:comment "Any identifiable object of a participant within the data ecosystem, e.g., a device or digital resource."@en ;
             rdfs:label "Entity"@en .
 
 
@@ -888,7 +900,7 @@ dedl:HttpLocation rdf:type owl:Class ;
 
 ###  https://w3id.org/dedl#HttpParameter
 dedl:HttpParameter rdf:type owl:Class ;
-                   rdfs:comment "A single parameter of an HTTP request that is carried outside the body, i.e. in the path or in a header."@en ;
+                   rdfs:comment "A single parameter of an HTTP request that is carried outside the body, i.e., in the path or in a header."@en ;
                    rdfs:label "HttpParameter"@en .
 
 
@@ -1029,7 +1041,7 @@ dedl:Publishing rdf:type owl:Class ;
 
 ###  https://w3id.org/dedl#Reference
 dedl:Reference rdf:type owl:Class ;
-               rdfs:comment "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g. inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."@en ;
+               rdfs:comment "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g., inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."@en ;
                owl:deprecated "true"^^xsd:boolean ;
                rdfs:label "Reference"@en .
 

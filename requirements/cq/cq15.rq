@@ -1,0 +1,23 @@
+# CQ15 (Medium; UC2, R10, Case study)
+# Which media type and body structure does a request to endpoint EP need?
+# Answer: media type and list of body properties
+# Parameter: ?EP is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?EP ?mediaType ?property ?required WHERE {
+  ?EP dedl:requestHttpBodySchema ?schema .
+  OPTIONAL { ?EP hctl:forContentType ?mediaType }
+  OPTIONAL {
+    ?schema (js:properties|js:items)* ?parent .
+    ?parent js:properties ?node .
+    ?node js:propertyName ?property .
+    BIND(EXISTS { ?parent js:required ?node } AS ?required)
+  }
+}
+ORDER BY ?EP ?property

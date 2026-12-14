@@ -1,0 +1,181 @@
+<div id="changelog">
+<h2 id="changes" class="list">Changes from last version</h2>
+<h3 id="changeClass" class="list">Classes</h3>
+<details><summary><u>Modified classes</u></summary>
+<ul><li><a href="#API">https://w3id.org/dedl#API</a>
+<ul>
+<li>Added: rdfs:comment "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g., IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g. IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."@en</li>
+</ul>
+</li>
+<li><a href="#AuthenticationFactor">https://w3id.org/dedl#AuthenticationFactor</a>
+<ul>
+<li>Added: rdfs:comment "An element used to verify the identity of a user or entity (e.g., password, token, biometrics)."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "An element used to verify the identity of a user or entity (e.g. password, token, biometrics)."@en</li>
+</ul>
+</li>
+<li><a href="#Decision">https://w3id.org/dedl#Decision</a>
+<ul>
+<li>Added: rdfs:comment "An outcome regarding an authorization request, e.g., Allow or Deny."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "An outcome regarding an authorization request, e.g. Allow or Deny."@en</li>
+</ul>
+</li>
+<li><a href="#Entity">https://w3id.org/dedl#Entity</a>
+<ul>
+<li>Added: rdfs:comment "Any identifiable object of a participant within the data ecosystem, e.g., a device or digital resource."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Any identifiable object of a participant within the data ecosystem, e.g. a device or digital resource."@en</li>
+</ul>
+</li>
+<li><a href="#HttpParameter">https://w3id.org/dedl#HttpParameter</a>
+<ul>
+<li>Added: rdfs:comment "A single parameter of an HTTP request that is carried outside the body, i.e., in the path or in a header."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "A single parameter of an HTTP request that is carried outside the body, i.e. in the path or in a header."@en</li>
+</ul>
+</li>
+<li><a href="#Reference">https://w3id.org/dedl#Reference</a>
+<ul>
+<li>Added: rdfs:comment "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g., inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g. inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."@en</li>
+</ul>
+</li>
+</ul></details><details><summary><u>Deleted classes</u></summary>
+<ul><li><a href="#http://www.w3.org/1999/02/22-rdf-syntax-ns#Property">http://www.w3.org/1999/02/22-rdf-syntax-ns#Property</a>
+</li>
+</ul></details><h3 id="changeProp" class="list">Object Properties</h3>
+<details><summary><u>Modified object properties</u></summary>
+<ul><li><a href="#authenticationPattern">https://w3id.org/dedl#authenticationPattern</a>
+<ul>
+<li>Added: rdfs:comment "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g., one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g. one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."@en</li>
+</ul>
+</li>
+<li><a href="#authenticationScheme">https://w3id.org/dedl#authenticationScheme</a>
+<ul>
+<li>Added: rdfs:comment "Specifies how the credentials are carried when calling the endpoint, e.g., as a bearer token."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Specifies how the credentials are carried when calling the endpoint, e.g. as a bearer token."@en</li>
+</ul>
+</li>
+<li><a href="#authorizationPattern">https://w3id.org/dedl#authorizationPattern</a>
+<ul>
+<li>Added: rdfs:comment "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g., poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g. poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."@en</li>
+</ul>
+</li>
+<li><a href="#correspondsToDataProperty">https://w3id.org/dedl#correspondsToDataProperty</a>
+<ul>
+<li>Added: rdfs:comment "Associates a BBO:DataResource with an expected property in another vocabulary (e.g., schema:legalName). The value is the IRI of that property; no range is stated, because rdf:Property cannot be used as a class in OWL 2 DL."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Associates a BBO:DataResource with an expected Property in another vocabulary (e.g. schema:legalName)."@en</li>
+<li>Deleted: Range http://www.w3.org/1999/02/22-rdf-syntax-ns#Property</li>
+</ul>
+</li>
+<li><a href="#correspondsToThing">https://w3id.org/dedl#correspondsToThing</a>
+<ul>
+<li>Added: rdfs:comment "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g., vc:VerifiableCredential)."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g. vc:VerifiableCredential)."@en</li>
+</ul>
+</li>
+<li><a href="#dataEcosystemElement">https://w3id.org/dedl#dataEcosystemElement</a>
+<ul>
+<li>Added: rdfs:comment "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialized by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialised by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."@en</li>
+</ul>
+</li>
+<li><a href="#dependsOn">https://w3id.org/dedl#dependsOn</a>
+<ul>
+<li>Added: rdfs:comment "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfill its function, e.g., by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g., DataStorage, IdentityProvider). How it is realized, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modeled in detail."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfil its function, e.g. by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g. DataStorage, IdentityProvider). How it is realised, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modelled in detail."@en</li>
+</ul>
+</li>
+<li><a href="#exposedBy">https://w3id.org/dedl#exposedBy</a>
+<ul>
+<li>Added: rdfs:comment "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g., an IdentityProvider) carry their own endpoints directly."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g. an IdentityProvider) carry their own endpoints directly."@en</li>
+</ul>
+</li>
+<li><a href="#operatedBy">https://w3id.org/dedl#operatedBy</a>
+<ul>
+<li>Added: rdfs:comment "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g., a cloud hoster) is not the operator in this sense."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g. a cloud hoster) is not the operator in this sense."@en</li>
+</ul>
+</li>
+<li><a href="#operator">https://w3id.org/dedl#operator</a>
+<ul>
+<li>Added: rdfs:comment "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g., setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g. setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."@en</li>
+</ul>
+</li>
+<li><a href="#valueEncoding">https://w3id.org/dedl#valueEncoding</a>
+<ul>
+<li>Added: rdfs:comment "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g., base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g. base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."@en</li>
+</ul>
+</li>
+</ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
+<details><summary><u>Modified data properties</u></summary>
+<ul><li><a href="#constantValue">https://w3id.org/dedl#constantValue</a>
+<ul>
+<li>Added: rdfs:comment "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g., string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g. string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."@en</li>
+</ul>
+</li>
+<li><a href="#parameterName">https://w3id.org/dedl#parameterName</a>
+<ul>
+<li>Added: rdfs:comment "Literal name of an HttpParameter as it appears in the request, i.e., the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Literal name of an HttpParameter as it appears in the request, i.e. the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."@en</li>
+</ul>
+</li>
+<li><a href="#statusCode">https://w3id.org/dedl#statusCode</a>
+<ul>
+<li>Added: rdfs:comment "HTTP status code of a response, e.g., 201 or 404."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "HTTP status code of a response, e.g. 201 or 404."@en</li>
+</ul>
+</li>
+<li><a href="#https://www.w3.org/2019/wot/hypermedia#forContentType">https://www.w3.org/2019/wot/hypermedia#forContentType</a>
+<ul>
+<li>Added: rdfs:comment "Used on Endpoint to state the media type of the request body, e.g., application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "Used on Endpoint to state the media type of the request body, e.g. application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."@en</li>
+</ul>
+</li>
+</ul></details></div>

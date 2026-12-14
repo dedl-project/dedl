@@ -1,22 +1,26 @@
 <https://w3id.org/dedl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/dedl/1.0.0> .
+<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/dedl/1.0.1> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/abstract> "DEDL-O is a reusable ontology for describing the technical architecture of data ecosystems, their processes and the connection between both. This integration layer states which process step calls which API endpoint and how data is mapped between them, which neither architecture nor process vocabularies can express on their own."@en .
-<https://w3id.org/dedl> <http://purl.org/dc/terms/bibliographicCitation> "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.0. https://w3id.org/dedl/1.0.0"@en .
+<https://w3id.org/dedl> <http://purl.org/dc/terms/bibliographicCitation> "Lennart Klöpper, Jiahang Chen. Data Ecosystem Description Language Ontology (DEDL-O). Version 1.0.1. https://w3id.org/dedl/1.0.1"@en .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/created> "2025-05-01"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0001-5970-6954> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/creator> <https://orcid.org/0009-0002-5632-5464> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/description> "An ontology for describing the technical architecture, processes and API integration of data ecosystems."@en .
-<https://w3id.org/dedl> <http://purl.org/dc/terms/issued> "2026-11-08"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/dedl> <http://purl.org/dc/terms/issued> "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
-<https://w3id.org/dedl> <http://purl.org/dc/terms/modified> "2026-11-08"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/dedl> <http://purl.org/dc/terms/modified> "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/publisher> <https://www.mmi.rwth-aachen.de/> .
+<https://w3id.org/dedl> <http://purl.org/dc/terms/source> <https://doi.org/10.1007/978-3-032-32026-1_7> .
 <https://w3id.org/dedl> <http://purl.org/dc/terms/title> "Data Ecosystem Description Language Ontology (DEDL-O)"@en .
+<https://w3id.org/dedl> <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.24052637" .
+<https://w3id.org/dedl> <http://purl.org/ontology/bibo/status> "Released"@en .
 <https://w3id.org/dedl> <http://purl.org/vocab/vann/preferredNamespacePrefix> "dedl" .
 <https://w3id.org/dedl> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/dedl#" .
 <https://w3id.org/dedl> <http://www.w3.org/2000/01/rdf-schema#label> "DEDL-O"@en .
+<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#backwardCompatibleWith> <https://w3id.org/dedl/1.0.0> .
 <https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#incompatibleWith> <https://w3id.org/dedl/0.1> .
-<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/dedl/0.1> .
-<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
+<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/dedl/1.0.0> .
+<https://w3id.org/dedl> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.1" .
 # 
 # 
 # #################################################################
@@ -53,8 +57,17 @@
 # http://purl.org/dc/terms/publisher
 <http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
+# http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
 # http://purl.org/dc/terms/title
 <http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/doi
+<http://purl.org/ontology/bibo/doi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
 # http://purl.org/vocab/vann/preferredNamespacePrefix
 <http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
@@ -107,7 +120,7 @@
 <https://w3id.org/dedl#authenticationPattern> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#authenticationPattern> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#Authenticator> .
 <https://w3id.org/dedl#authenticationPattern> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#AuthenticationPattern> .
-<https://w3id.org/dedl#authenticationPattern> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g. one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."@en .
+<https://w3id.org/dedl#authenticationPattern> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the interaction pattern an Authenticator uses to verify an identity, e.g., one-way or mutual. Replaces authenticationProcess, whose range mixed patterns with concrete Processes."@en .
 <https://w3id.org/dedl#authenticationPattern> <http://www.w3.org/2000/01/rdf-schema#label> "authenticationPattern"@en .
 # 
 # https://w3id.org/dedl#authenticationProtocol
@@ -128,7 +141,7 @@
 <https://w3id.org/dedl#authenticationScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#authenticationScheme> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#Endpoint> .
 <https://w3id.org/dedl#authenticationScheme> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#AuthenticationScheme> .
-<https://w3id.org/dedl#authenticationScheme> <http://www.w3.org/2000/01/rdf-schema#comment> "Specifies how the credentials are carried when calling the endpoint, e.g. as a bearer token."@en .
+<https://w3id.org/dedl#authenticationScheme> <http://www.w3.org/2000/01/rdf-schema#comment> "Specifies how the credentials are carried when calling the endpoint, e.g., as a bearer token."@en .
 <https://w3id.org/dedl#authenticationScheme> <http://www.w3.org/2000/01/rdf-schema#label> "authenticationScheme"@en .
 # 
 # https://w3id.org/dedl#authorizationArchitecture
@@ -142,7 +155,7 @@
 <https://w3id.org/dedl#authorizationPattern> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#authorizationPattern> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#Authorizator> .
 <https://w3id.org/dedl#authorizationPattern> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#AuthorizationPattern> .
-<https://w3id.org/dedl#authorizationPattern> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g. poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."@en .
+<https://w3id.org/dedl#authorizationPattern> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the interaction pattern an Authorizator follows to reach and deliver an access decision, e.g., poll or push. Replaces authorizationProcess, whose range mixed patterns with concrete Processes."@en .
 <https://w3id.org/dedl#authorizationPattern> <http://www.w3.org/2000/01/rdf-schema#label> "authorizationPattern"@en .
 # 
 # https://w3id.org/dedl#byDataEcosystem
@@ -164,15 +177,14 @@
 # https://w3id.org/dedl#correspondsToDataProperty
 <https://w3id.org/dedl#correspondsToDataProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#correspondsToDataProperty> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.irit.fr/recherches/MELODI/ontologies/BBO#DataResource> .
-<https://w3id.org/dedl#correspondsToDataProperty> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/dedl#correspondsToDataProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Associates a BBO:DataResource with an expected Property in another vocabulary (e.g. schema:legalName)."@en .
+<https://w3id.org/dedl#correspondsToDataProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Associates a BBO:DataResource with an expected property in another vocabulary (e.g., schema:legalName). The value is the IRI of that property; no range is stated, because rdf:Property cannot be used as a class in OWL 2 DL."@en .
 <https://w3id.org/dedl#correspondsToDataProperty> <http://www.w3.org/2000/01/rdf-schema#label> "correspondsToDataProperty"@en .
 # 
 # https://w3id.org/dedl#correspondsToThing
 <https://w3id.org/dedl#correspondsToThing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#correspondsToThing> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.irit.fr/recherches/MELODI/ontologies/BBO#DataResource> .
 <https://w3id.org/dedl#correspondsToThing> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2002/07/owl#Thing> .
-<https://w3id.org/dedl#correspondsToThing> <http://www.w3.org/2000/01/rdf-schema#comment> "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g. vc:VerifiableCredential)."@en .
+<https://w3id.org/dedl#correspondsToThing> <http://www.w3.org/2000/01/rdf-schema#comment> "Associates a BBO:DataResource with an expected Thing/Class in another vocabulary (e.g., vc:VerifiableCredential)."@en .
 <https://w3id.org/dedl#correspondsToThing> <http://www.w3.org/2000/01/rdf-schema#label> "correspondsToThing"@en .
 # 
 # https://w3id.org/dedl#dataEcosystemElement
@@ -180,14 +192,14 @@
 <https://w3id.org/dedl#dataEcosystemElement> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/dedl#inDataEcosystem> .
 <https://w3id.org/dedl#dataEcosystemElement> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#DataEcosystem> .
 <https://w3id.org/dedl#dataEcosystemElement> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#DataEcosystemElement> .
-<https://w3id.org/dedl#dataEcosystemElement> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialised by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."@en .
+<https://w3id.org/dedl#dataEcosystemElement> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataEcosystem to an element belonging to it (inverse of inDataEcosystem). Specialized by participant and technicalDataEcosystemElement, so that membership needs to be stated in one direction only."@en .
 <https://w3id.org/dedl#dataEcosystemElement> <http://www.w3.org/2000/01/rdf-schema#label> "dataEcosystemElement"@en .
 # 
 # https://w3id.org/dedl#dependsOn
 <https://w3id.org/dedl#dependsOn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#dependsOn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#TechnicalDataEcosystemElement> .
 <https://w3id.org/dedl#dependsOn> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#TechnicalDataEcosystemElement> .
-<https://w3id.org/dedl#dependsOn> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfil its function, e.g. by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g. DataStorage, IdentityProvider). How it is realised, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modelled in detail."@en .
+<https://w3id.org/dedl#dependsOn> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates that a TechnicalDataEcosystemElement needs or uses another one to fulfill its function, e.g., by calling its API, storing data in it or delegating authentication to it. Directed from the dependent element to the one it depends on; only direct dependencies are stated. What the dependency is for mostly follows from the type of the target (e.g., DataStorage, IdentityProvider). How it is realized, and in which direction data travels, belongs to the integration layer (invokesEndpoint, exposedBy). This allows the system architecture to be described coarsely before any Process is modeled in detail."@en .
 <https://w3id.org/dedl#dependsOn> <http://www.w3.org/2000/01/rdf-schema#label> "dependsOn"@en .
 # 
 # https://w3id.org/dedl#endpoint
@@ -217,7 +229,7 @@
 <https://w3id.org/dedl#exposedBy> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/dedl#endpoint> .
 <https://w3id.org/dedl#exposedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#Endpoint> .
 <https://w3id.org/dedl#exposedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#TechnicalDataEcosystemElement> .
-<https://w3id.org/dedl#exposedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g. an IdentityProvider) carry their own endpoints directly."@en .
+<https://w3id.org/dedl#exposedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the TechnicalDataEcosystemElement exposing this endpoint. The range is not restricted to API, because components with a more specific functional type (e.g., an IdentityProvider) carry their own endpoints directly."@en .
 <https://w3id.org/dedl#exposedBy> <http://www.w3.org/2000/01/rdf-schema#label> "exposedBy"@en .
 # 
 # https://w3id.org/dedl#httpLocation
@@ -302,7 +314,7 @@
 <https://w3id.org/dedl#operatedBy> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/dedl#operates> .
 <https://w3id.org/dedl#operatedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#TechnicalDataEcosystemElement> .
 <https://w3id.org/dedl#operatedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#Participant> .
-<https://w3id.org/dedl#operatedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g. a cloud hoster) is not the operator in this sense."@en .
+<https://w3id.org/dedl#operatedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates the Participant responsible for the technical operation and maintenance of a TechnicalDataEcosystemElement (inverse of operates). Not to be confused with operator, which denotes the governance of the whole DataEcosystem. The infrastructure provider underneath (e.g., a cloud hoster) is not the operator in this sense."@en .
 <https://w3id.org/dedl#operatedBy> <http://www.w3.org/2000/01/rdf-schema#label> "operatedBy"@en .
 <https://w3id.org/dedl#operatedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://w3id.org/idsa/core/maintainer> .
 # 
@@ -318,7 +330,7 @@
 <https://w3id.org/dedl#operator> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/dedl#participant> .
 <https://w3id.org/dedl#operator> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#DataEcosystem> .
 <https://w3id.org/dedl#operator> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#Participant> .
-<https://w3id.org/dedl#operator> <http://www.w3.org/2000/01/rdf-schema#comment> "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g. setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."@en .
+<https://w3id.org/dedl#operator> <http://www.w3.org/2000/01/rdf-schema#comment> "Specifies a Participant responsible for governing the DataEcosystem as a whole, e.g., setting its rules and admitting participants. Every operator is also a participant. Not to be confused with operatedBy, which denotes the technical operation of a single TechnicalDataEcosystemElement."@en .
 <https://w3id.org/dedl#operator> <http://www.w3.org/2000/01/rdf-schema#label> "operator"@en .
 # 
 # https://w3id.org/dedl#optionalInputRef
@@ -426,7 +438,7 @@
 <https://w3id.org/dedl#valueEncoding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/dedl#valueEncoding> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#HttpParameter> .
 <https://w3id.org/dedl#valueEncoding> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/dedl#ParameterEncoding> .
-<https://w3id.org/dedl#valueEncoding> <http://www.w3.org/2000/01/rdf-schema#comment> "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g. base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."@en .
+<https://w3id.org/dedl#valueEncoding> <http://www.w3.org/2000/01/rdf-schema#comment> "States that the endpoint requires the value of this parameter to be transformed before it is placed into the request, e.g., base64url-encoded in a path. The transformation belongs to the endpoint, not to the mapping: a mapping states which value is meant, this property how it is carried."@en .
 <https://w3id.org/dedl#valueEncoding> <http://www.w3.org/2000/01/rdf-schema#label> "valueEncoding"@en .
 # 
 # 
@@ -464,7 +476,7 @@
 <https://w3id.org/dedl#constantValue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/dedl#constantValue> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#ParameterMapping> .
 <https://w3id.org/dedl#constantValue> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2000/01/rdf-schema#Literal> .
-<https://w3id.org/dedl#constantValue> <http://www.w3.org/2000/01/rdf-schema#comment> "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g. string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."@en .
+<https://w3id.org/dedl#constantValue> <http://www.w3.org/2000/01/rdf-schema#comment> "A fixed value written to the target of the mapping instead of a value read from a source; used with mapsInput. The literal keeps its datatype, e.g., string, number or boolean. Not reused from schema:value, which is defined for QuantitativeValue and PropertyValue nodes."@en .
 <https://w3id.org/dedl#constantValue> <http://www.w3.org/2000/01/rdf-schema#label> "constantValue"@en .
 # 
 # https://w3id.org/dedl#containerImage
@@ -478,7 +490,7 @@
 <https://w3id.org/dedl#parameterName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/dedl#parameterName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#HttpParameter> .
 <https://w3id.org/dedl#parameterName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
-<https://w3id.org/dedl#parameterName> <http://www.w3.org/2000/01/rdf-schema#comment> "Literal name of an HttpParameter as it appears in the request, i.e. the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."@en .
+<https://w3id.org/dedl#parameterName> <http://www.w3.org/2000/01/rdf-schema#comment> "Literal name of an HttpParameter as it appears in the request, i.e., the header field name or the path variable name, which must match the API exactly. Not reused from the W3C HTTP vocabulary because htv:fieldName is restricted to header fields and htv:paramName denotes a parameter inside a deconstructed header value, whereas HttpParameter abstracts over the location. schema:name stays reserved for human-readable labels."@en .
 <https://w3id.org/dedl#parameterName> <http://www.w3.org/2000/01/rdf-schema#label> "parameterName"@en .
 # 
 # https://w3id.org/dedl#path
@@ -493,7 +505,7 @@
 <https://w3id.org/dedl#statusCode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/dedl#statusCode> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/dedl#HttpResponse> .
 <https://w3id.org/dedl#statusCode> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
-<https://w3id.org/dedl#statusCode> <http://www.w3.org/2000/01/rdf-schema#comment> "HTTP status code of a response, e.g. 201 or 404."@en .
+<https://w3id.org/dedl#statusCode> <http://www.w3.org/2000/01/rdf-schema#comment> "HTTP status code of a response, e.g., 201 or 404."@en .
 <https://w3id.org/dedl#statusCode> <http://www.w3.org/2000/01/rdf-schema#label> "statusCode"@en .
 # 
 # https://w3id.org/dedl#valueTemplate
@@ -505,7 +517,7 @@
 # 
 # https://www.w3.org/2019/wot/hypermedia#forContentType
 <https://www.w3.org/2019/wot/hypermedia#forContentType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://www.w3.org/2019/wot/hypermedia#forContentType> <http://www.w3.org/2000/01/rdf-schema#comment> "Used on Endpoint to state the media type of the request body, e.g. application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."@en .
+<https://www.w3.org/2019/wot/hypermedia#forContentType> <http://www.w3.org/2000/01/rdf-schema#comment> "Used on Endpoint to state the media type of the request body, e.g., application/x-www-form-urlencoded. Reused from the W3C WoT hypermedia vocabulary instead of defining a DEDL term."@en .
 <https://www.w3.org/2019/wot/hypermedia#forContentType> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.w3.org/2019/wot/hypermedia> .
 # 
 # https://www.w3.org/2019/wot/json-schema#propertyName
@@ -522,9 +534,6 @@
 # #################################################################
 # 
 # 
-# http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
-<http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-# 
 # https://schema.org/EntryPoint
 <https://schema.org/EntryPoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 # 
@@ -537,7 +546,7 @@
 # https://w3id.org/dedl#API
 <https://w3id.org/dedl#API> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/dedl#API> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/dedl#Interface> .
-<https://w3id.org/dedl#API> <http://www.w3.org/2000/01/rdf-schema#comment> "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g. IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."@en .
+<https://w3id.org/dedl#API> <http://www.w3.org/2000/01/rdf-schema#comment> "Application Programming Interface; a subclass of Interface representing a component whose primary role is to be an entry point into the data ecosystem. DEDL deliberately does not apply API to every component that exposes a technical interface, as almost every component does. Where a component has a more specific functional type (e.g., IdentityProvider, Communication, DataStorage), that type is used instead and the component carries its Endpoints directly. API is therefore reserved for components that exist in order to be the interface: typically coordinating several sub-services, or fronting a separate storage component."@en .
 <https://w3id.org/dedl#API> <http://www.w3.org/2000/01/rdf-schema#label> "API"@en .
 # 
 # https://w3id.org/dedl#AccessControlModel
@@ -565,7 +574,7 @@
 # 
 # https://w3id.org/dedl#AuthenticationFactor
 <https://w3id.org/dedl#AuthenticationFactor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/dedl#AuthenticationFactor> <http://www.w3.org/2000/01/rdf-schema#comment> "An element used to verify the identity of a user or entity (e.g. password, token, biometrics)."@en .
+<https://w3id.org/dedl#AuthenticationFactor> <http://www.w3.org/2000/01/rdf-schema#comment> "An element used to verify the identity of a user or entity (e.g., password, token, biometrics)."@en .
 <https://w3id.org/dedl#AuthenticationFactor> <http://www.w3.org/2000/01/rdf-schema#label> "AuthenticationFactor"@en .
 # 
 # https://w3id.org/dedl#AuthenticationPattern
@@ -746,7 +755,7 @@ _:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/dedl#Decision
 <https://w3id.org/dedl#Decision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/dedl#Decision> <http://www.w3.org/2000/01/rdf-schema#comment> "An outcome regarding an authorization request, e.g. Allow or Deny."@en .
+<https://w3id.org/dedl#Decision> <http://www.w3.org/2000/01/rdf-schema#comment> "An outcome regarding an authorization request, e.g., Allow or Deny."@en .
 <https://w3id.org/dedl#Decision> <http://www.w3.org/2000/01/rdf-schema#label> "Decision"@en .
 # 
 # https://w3id.org/dedl#Endpoint
@@ -768,7 +777,7 @@ _:genid18 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/dedl#Policy>
 _:genid18 <http://www.w3.org/2002/07/owl#minQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
 _:genid18 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/dedl#policy> .
 _:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/dedl#Entity> <http://www.w3.org/2000/01/rdf-schema#comment> "Any identifiable object of a participant within the data ecosystem, e.g. a device or digital resource."@en .
+<https://w3id.org/dedl#Entity> <http://www.w3.org/2000/01/rdf-schema#comment> "Any identifiable object of a participant within the data ecosystem, e.g., a device or digital resource."@en .
 <https://w3id.org/dedl#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entity"@en .
 # 
 # https://w3id.org/dedl#Finding
@@ -799,7 +808,7 @@ _:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/dedl#HttpParameter
 <https://w3id.org/dedl#HttpParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/dedl#HttpParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "A single parameter of an HTTP request that is carried outside the body, i.e. in the path or in a header."@en .
+<https://w3id.org/dedl#HttpParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "A single parameter of an HTTP request that is carried outside the body, i.e., in the path or in a header."@en .
 <https://w3id.org/dedl#HttpParameter> <http://www.w3.org/2000/01/rdf-schema#label> "HttpParameter"@en .
 # 
 # https://w3id.org/dedl#HttpResponse
@@ -923,7 +932,7 @@ _:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/dedl#Reference
 <https://w3id.org/dedl#Reference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/dedl#Reference> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g. inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."@en .
+<https://w3id.org/dedl#Reference> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated since 1.0.0. In the DEDL information model, Reference is the type of attributes that point to another object by its id, e.g., inDataEcosystem or byDataEcosystem. In RDF, these references are object properties that point directly to the IRI of the target, so the class is no longer needed."@en .
 <https://w3id.org/dedl#Reference> <http://www.w3.org/2000/01/rdf-schema#label> "Reference"@en .
 <https://w3id.org/dedl#Reference> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 # 

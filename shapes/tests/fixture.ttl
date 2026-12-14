@@ -1,0 +1,189 @@
+# A minimal description that satisfies every DEDL-O shape. test_shapes.py
+# breaks it in one place at a time and checks that the matching shape fires.
+#
+# Two organizations; Alice runs a client app and an identity provider, Bob a
+# data store. The process "Fetch an item" gets a token, reads an item with it
+# and ends at a gateway that decides on the item status.
+
+@prefix ex:     <https://example.org/fixture/> .
+@prefix dedl:   <https://w3id.org/dedl#> .
+@prefix didl:   <https://w3id.org/didl#> .
+@prefix BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#> .
+@prefix schema: <https://schema.org/> .
+@prefix js:     <https://www.w3.org/2019/wot/json-schema#> .
+@prefix hctl:   <https://www.w3.org/2019/wot/hypermedia#> .
+
+# Architecture
+
+ex:eco a dedl:DataEcosystem ;
+    schema:name "Example ecosystem" ;
+    dedl:participant ex:alice , ex:bob ;
+    dedl:technicalDataEcosystemElement ex:app , ex:idp , ex:store ;
+    dedl:process ex:fetch .
+
+ex:alice a dedl:Organization ;
+    schema:name "Alice GmbH" ;
+    dedl:inDataEcosystem ex:eco ;
+    dedl:operates ex:app , ex:idp ;
+    dedl:entity ex:alice-signer .
+
+ex:bob a dedl:Organization ;
+    schema:name "Bob AG" ;
+    dedl:inDataEcosystem ex:eco ;
+    dedl:operates ex:store .
+
+ex:alice-signer a dedl:Entity ;
+    schema:name "Alice signing service" ;
+    dedl:inParticipant ex:alice ;
+    dedl:identity ex:alice-signer-id ;
+    dedl:policy ex:alice-policy .
+
+ex:alice-signer-id a didl:Identity .
+
+ex:alice-policy a dedl:Policy ;
+    schema:name "Alice access policy" .
+
+ex:app a dedl:GUI ;
+    schema:name "Client app" ;
+    dedl:inDataEcosystem ex:eco ;
+    dedl:operatedBy ex:alice ;
+    dedl:dependsOn ex:idp , ex:store .
+
+ex:idp a dedl:IdentityProvider ;
+    schema:name "Identity provider" ;
+    dedl:inDataEcosystem ex:eco ;
+    dedl:operatedBy ex:alice ;
+    dedl:endpoint ex:token .
+
+ex:store a dedl:DataStorage ;
+    schema:name "Data store" ;
+    dedl:inDataEcosystem ex:eco ;
+    dedl:operatedBy ex:bob ;
+    dedl:endpoint ex:read .
+
+# Interfaces
+
+ex:token a dedl:Endpoint ;
+    schema:name "Token endpoint" ;
+    dedl:exposedBy ex:idp ;
+    schema:httpMethod "POST" ;
+    dedl:path "/token" ;
+    dedl:authenticationRequired false ;
+    dedl:requestHttpBodySchema ex:token-request ;
+    hctl:forContentType "application/x-www-form-urlencoded" ;
+    dedl:httpResponse ex:token-200 .
+
+ex:token-request a js:ObjectSchema ;
+    js:properties ex:token-request-client , ex:token-request-secret ;
+    js:required ex:token-request-client , ex:token-request-secret .
+ex:token-request-client a js:StringSchema ; js:propertyName "client_id" .
+ex:token-request-secret a js:StringSchema ; js:propertyName "client_secret" .
+
+ex:token-200 a dedl:HttpResponse ;
+    dedl:statusCode 200 ;
+    dedl:responseHttpBodySchema ex:token-response .
+ex:token-response a js:ObjectSchema ;
+    js:properties ex:token-response-access .
+ex:token-response-access a js:StringSchema ; js:propertyName "access_token" .
+
+ex:read a dedl:Endpoint ;
+    schema:name "Read item" ;
+    dedl:exposedBy ex:store ;
+    schema:httpMethod "GET" ;
+    dedl:path "/items/{itemId}" ;
+    dedl:authenticationRequired true ;
+    dedl:authenticationScheme dedl:Bearer ;
+    dedl:httpParameter ex:read-authorization , ex:read-accept , ex:read-item-id ;
+    dedl:httpResponse ex:read-200 .
+
+ex:read-authorization a dedl:HttpParameter ; dedl:parameterName "Authorization" ; dedl:httpLocation dedl:Header .
+ex:read-accept a dedl:HttpParameter ; dedl:parameterName "Accept" ; dedl:httpLocation dedl:Header .
+ex:read-item-id a dedl:HttpParameter ; dedl:parameterName "itemId" ; dedl:httpLocation dedl:Path .
+
+ex:read-200 a dedl:HttpResponse ;
+    dedl:statusCode 200 ;
+    dedl:responseHttpBodySchema ex:read-response .
+ex:read-response a js:ObjectSchema ;
+    js:properties ex:read-response-value , ex:read-response-status .
+ex:read-response-value a js:StringSchema ; js:propertyName "value" .
+ex:read-response-status a js:StringSchema ; js:propertyName "status" .
+
+# Integration
+
+ex:fetch a dedl:DataExchanging ;
+    schema:name "Fetch an item" ;
+    dedl:byDataEcosystem ex:eco ;
+    BBO:has_ioSpecification ex:fetch-io ;
+    BBO:has_flowElements ex:start , ex:get-token , ex:get-item , ex:decide , ex:end-found , ex:end-missing ,
+                         ex:flow-1 , ex:flow-2 , ex:flow-3 , ex:flow-found , ex:flow-missing .
+
+ex:fetch-io a BBO:InputOutputSpecification ;
+    BBO:has_inputSet ex:fetch-in ;
+    BBO:has_outputSet ex:fetch-out .
+ex:fetch-in a BBO:InputSet ;
+    BBO:has_resourceInputRef ex:client_id , ex:client_secret , ex:item_id .
+ex:fetch-out a BBO:OutputSet ;
+    BBO:has_resourceOutputRef ex:item .
+
+ex:client_id a BBO:DataResource .
+ex:client_secret a BBO:DataResource .
+ex:item_id a BBO:DataResource .
+ex:access_token a BBO:DataResource .
+ex:item a BBO:DataResource .
+ex:item_status a BBO:DataResource .
+
+ex:start a BBO:StartEvent .
+ex:end-found a BBO:EndEvent .
+ex:end-missing a BBO:EndEvent .
+
+ex:get-token a BBO:ServiceTask ;
+    dedl:invokesEndpoint ex:token ;
+    BBO:has_ioSpecification ex:get-token-io ;
+    dedl:mapsInput ex:map-client-id , ex:map-client-secret ;
+    dedl:mapsOutput ex:map-access-token .
+ex:get-token-io a BBO:InputOutputSpecification ;
+    BBO:has_inputSet ex:get-token-in ;
+    BBO:has_outputSet ex:get-token-out .
+ex:get-token-in a BBO:InputSet ; BBO:has_resourceInputRef ex:client_id , ex:client_secret .
+ex:get-token-out a BBO:OutputSet ; BBO:has_resourceOutputRef ex:access_token .
+
+ex:map-client-id a dedl:ParameterMapping ; dedl:source ex:client_id ; dedl:target ex:token-request-client .
+ex:map-client-secret a dedl:ParameterMapping ; dedl:source ex:client_secret ; dedl:target ex:token-request-secret .
+ex:map-access-token a dedl:ParameterMapping ; dedl:source ex:token-response-access ; dedl:target ex:access_token .
+
+ex:get-item a BBO:ServiceTask ;
+    dedl:invokesEndpoint ex:read ;
+    BBO:has_ioSpecification ex:get-item-io ;
+    dedl:mapsInput ex:map-authorization , ex:map-accept , ex:map-item-id ;
+    dedl:mapsOutput ex:map-item , ex:map-item-status .
+ex:get-item-io a BBO:InputOutputSpecification ;
+    BBO:has_inputSet ex:get-item-in ;
+    BBO:has_outputSet ex:get-item-out .
+ex:get-item-in a BBO:InputSet ; BBO:has_resourceInputRef ex:access_token , ex:item_id .
+ex:get-item-out a BBO:OutputSet ; BBO:has_resourceOutputRef ex:item , ex:item_status .
+
+ex:map-authorization a dedl:ParameterMapping ;
+    dedl:valueTemplate "Bearer {access_token}" ;
+    dedl:insertsDataResource ex:access_token ;
+    dedl:target ex:read-authorization .
+ex:map-accept a dedl:ParameterMapping ; dedl:constantValue "application/json" ; dedl:target ex:read-accept .
+ex:map-item-id a dedl:ParameterMapping ; dedl:source ex:item_id ; dedl:target ex:read-item-id .
+ex:map-item a dedl:ParameterMapping ; dedl:source ex:read-response-value ; dedl:target ex:item .
+ex:map-item-status a dedl:ParameterMapping ; dedl:source ex:read-response-status ; dedl:target ex:item_status .
+
+ex:decide a BBO:ExclusiveGateway ;
+    BBO:has_outgoing ex:flow-found , ex:flow-missing ;
+    BBO:has_default ex:flow-missing .
+
+ex:flow-1 a BBO:SequenceFlow ; BBO:has_sourceRef ex:start ; BBO:has_targetRef ex:get-token .
+ex:flow-2 a BBO:SequenceFlow ; BBO:has_sourceRef ex:get-token ; BBO:has_targetRef ex:get-item .
+ex:flow-3 a BBO:SequenceFlow ; BBO:has_sourceRef ex:get-item ; BBO:has_targetRef ex:decide .
+ex:flow-found a BBO:SequenceFlow ;
+    BBO:has_sourceRef ex:decide ;
+    BBO:has_targetRef ex:end-found ;
+    BBO:has_conditionExpression ex:found .
+ex:flow-missing a BBO:SequenceFlow ; BBO:has_sourceRef ex:decide ; BBO:has_targetRef ex:end-missing .
+
+ex:found a BBO:FormalExpression ;
+    BBO:body "item_status = \"found\"" ;
+    dedl:evaluatesDataResource ex:item_status .

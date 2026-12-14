@@ -1,0 +1,29 @@
+# CQ10 (High; UC3, R1)
+# Which technical elements does process P call, and which technical elements could send all of these calls, i.e. depend on each of them?
+# Answer: the called technical elements; the technical elements that depend on each of them (none if no described technical element can send all calls of P)
+# Parameter: ?P is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+
+SELECT DISTINCT ?P ?role ?X WHERE {
+  {
+    ?P BBO:has_flowElements/dedl:invokesEndpoint/dedl:exposedBy ?X .
+    BIND("called" AS ?role)
+  }
+  UNION
+  {
+    ?P a/rdfs:subClassOf* dedl:Process .
+    FILTER EXISTS { ?P BBO:has_flowElements/dedl:invokesEndpoint ?anyEndpoint }
+    ?X dedl:dependsOn ?anyDependency .
+    FILTER NOT EXISTS {
+      ?P BBO:has_flowElements/dedl:invokesEndpoint/dedl:exposedBy ?called .
+      FILTER NOT EXISTS { ?X dedl:dependsOn ?called }
+    }
+    BIND("candidate technical element" AS ?role)
+  }
+}
+ORDER BY ?P ?role ?X

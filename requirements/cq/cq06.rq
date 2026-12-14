@@ -1,0 +1,21 @@
+# CQ6 (Medium; UC2, R14)
+# Which data does a task of process P use that an earlier task produced?
+# Answer: triples (data, producing task, consuming task)
+# Parameter: ?P is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+# "earlier" means: the consuming task is reachable from the producing task along sequence flows
+SELECT DISTINCT ?P ?D ?producer ?consumer WHERE {
+  ?P BBO:has_flowElements ?producer, ?consumer .
+  ?producer BBO:has_ioSpecification/BBO:has_outputSet/BBO:has_resourceOutputRef ?D .
+  ?consumer BBO:has_ioSpecification/BBO:has_inputSet/BBO:has_resourceInputRef ?D .
+  FILTER(?producer != ?consumer)
+  ?producer (^BBO:has_sourceRef/BBO:has_targetRef)+ ?consumer .
+}
+ORDER BY ?P ?D

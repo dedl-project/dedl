@@ -1,0 +1,753 @@
+{
+ "@context": {
+  "@base": "https://example.org/weather/",
+  "schema": "https://schema.org/",
+  "dedl": "https://w3id.org/dedl#",
+  "BBO": "https://www.irit.fr/recherches/MELODI/ontologies/BBO#",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
+  "hctl": "https://www.w3.org/2019/wot/hypermedia#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
+ },
+ "@graph": [
+  {
+   "@id": "weather_ecosystem",
+   "@type": "dedl:DataEcosystem",
+   "schema:name": "Example weather data ecosystem",
+   "dedl:process": [
+    {
+     "@id": "register_station"
+    },
+    {
+     "@id": "stub_process"
+    }
+   ],
+   "dedl:participant": [
+    {
+     "@id": "operator"
+    }
+   ],
+   "dedl:technicalDataEcosystemElement": [
+    {
+     "@id": "idp"
+    },
+    {
+     "@id": "station_api"
+    },
+    {
+     "@id": "station_portal"
+    }
+   ]
+  },
+  {
+   "@id": "operator",
+   "@type": "dedl:Organization",
+   "schema:name": "Example operator",
+   "dedl:inDataEcosystem": {
+    "@id": "weather_ecosystem"
+   }
+  },
+  {
+   "@id": "idp",
+   "@type": "dedl:IdentityProvider",
+   "dedl:operatedBy": {
+    "@id": "operator"
+   },
+   "dcat:endpointURL": "https://idp.example.org",
+   "dedl:endpoint": {
+    "@id": "token_endpoint"
+   },
+   "schema:name": "Identity provider",
+   "dedl:inDataEcosystem": {
+    "@id": "weather_ecosystem"
+   }
+  },
+  {
+   "@id": "station_api",
+   "@type": "dedl:API",
+   "dedl:operatedBy": {
+    "@id": "operator"
+   },
+   "dcat:endpointURL": "https://api.example.org",
+   "dedl:endpoint": [
+    {
+     "@id": "stations_create"
+    },
+    {
+     "@id": "station_publish"
+    }
+   ],
+   "schema:name": "Station API",
+   "dedl:inDataEcosystem": {
+    "@id": "weather_ecosystem"
+   }
+  },
+  {
+   "@id": "token_endpoint",
+   "@type": "dedl:Endpoint",
+   "dedl:exposedBy": {
+    "@id": "idp"
+   },
+   "dedl:path": "/token",
+   "schema:httpMethod": "POST",
+   "hctl:forContentType": "application/x-www-form-urlencoded",
+   "dedl:requestHttpBodySchema": {
+    "@id": "schema_token_request"
+   },
+   "dedl:httpResponse": [
+    {
+     "@id": "token_200"
+    },
+    {
+     "@id": "token_401"
+    }
+   ],
+   "schema:name": "Token endpoint",
+   "dedl:authenticationRequired": false
+  },
+  {
+   "@id": "schema_token_request",
+   "@type": "jsonschema:ObjectSchema",
+   "jsonschema:properties": [
+    {
+     "@id": "prop_grant_type"
+    },
+    {
+     "@id": "prop_client_id"
+    }
+   ]
+  },
+  {
+   "@id": "prop_grant_type",
+   "@type": "jsonschema:StringSchema",
+   "jsonschema:propertyName": "grant_type"
+  },
+  {
+   "@id": "prop_client_id",
+   "@type": "jsonschema:StringSchema",
+   "jsonschema:propertyName": "client_id"
+  },
+  {
+   "@id": "token_200",
+   "@type": "dedl:HttpResponse",
+   "dedl:statusCode": 200,
+   "dedl:responseHttpBodySchema": {
+    "@id": "schema_token_response"
+   }
+  },
+  {
+   "@id": "token_401",
+   "@type": "dedl:HttpResponse",
+   "dedl:statusCode": 401
+  },
+  {
+   "@id": "schema_token_response",
+   "@type": "jsonschema:ObjectSchema",
+   "jsonschema:properties": {
+    "@id": "prop_access_token"
+   }
+  },
+  {
+   "@id": "prop_access_token",
+   "@type": "jsonschema:StringSchema",
+   "jsonschema:propertyName": "access_token"
+  },
+  {
+   "@id": "stations_create",
+   "@type": "dedl:Endpoint",
+   "dedl:exposedBy": {
+    "@id": "station_api"
+   },
+   "dedl:path": "/stations",
+   "schema:httpMethod": "POST",
+   "hctl:forContentType": "application/json",
+   "dedl:authenticationScheme": {
+    "@id": "dedl:Bearer"
+   },
+   "dedl:httpParameter": {
+    "@id": "param_authorization"
+   },
+   "dedl:requestHttpBodySchema": {
+    "@id": "schema_station"
+   },
+   "dedl:httpResponse": {
+    "@id": "stations_201"
+   },
+   "schema:name": "Stations create",
+   "dedl:authenticationRequired": true
+  },
+  {
+   "@id": "param_authorization",
+   "@type": "dedl:HttpParameter",
+   "dedl:parameterName": "Authorization",
+   "dedl:httpLocation": {
+    "@id": "dedl:Header"
+   }
+  },
+  {
+   "@id": "schema_station",
+   "@type": "jsonschema:ObjectSchema",
+   "jsonschema:properties": [
+    {
+     "@id": "prop_label"
+    },
+    {
+     "@id": "prop_location"
+    }
+   ]
+  },
+  {
+   "@id": "prop_label",
+   "@type": "jsonschema:StringSchema",
+   "jsonschema:propertyName": "label"
+  },
+  {
+   "@id": "prop_location",
+   "@type": "jsonschema:ObjectSchema",
+   "jsonschema:propertyName": "location",
+   "jsonschema:properties": {
+    "@id": "prop_city"
+   }
+  },
+  {
+   "@id": "prop_city",
+   "@type": "jsonschema:StringSchema",
+   "jsonschema:propertyName": "city"
+  },
+  {
+   "@id": "stations_201",
+   "@type": "dedl:HttpResponse",
+   "dedl:statusCode": 201,
+   "dedl:responseHttpBodySchema": {
+    "@id": "schema_station_created"
+   }
+  },
+  {
+   "@id": "schema_station_created",
+   "@type": "jsonschema:ObjectSchema",
+   "jsonschema:properties": {
+    "@id": "prop_station_id"
+   }
+  },
+  {
+   "@id": "prop_station_id",
+   "@type": "jsonschema:StringSchema",
+   "jsonschema:propertyName": "id"
+  },
+  {
+   "@id": "station_publish",
+   "@type": "dedl:Endpoint",
+   "dedl:exposedBy": {
+    "@id": "station_api"
+   },
+   "dedl:path": "/stations/{station_id}/public",
+   "schema:httpMethod": "PUT",
+   "dedl:authenticationScheme": {
+    "@id": "dedl:Bearer"
+   },
+   "dedl:httpParameter": [
+    {
+     "@id": "param_authorization"
+    },
+    {
+     "@id": "param_station_id"
+    }
+   ],
+   "dedl:httpResponse": {
+    "@id": "publish_204"
+   },
+   "schema:name": "Station publish",
+   "dedl:authenticationRequired": true
+  },
+  {
+   "@id": "param_station_id",
+   "@type": "dedl:HttpParameter",
+   "dedl:parameterName": "station_id",
+   "dedl:httpLocation": {
+    "@id": "dedl:Path"
+   },
+   "dedl:valueEncoding": {
+    "@id": "dedl:Base64Url"
+   }
+  },
+  {
+   "@id": "publish_204",
+   "@type": "dedl:HttpResponse",
+   "dedl:statusCode": 204
+  },
+  {
+   "@id": "register_station",
+   "@type": "dedl:Onboarding",
+   "schema:name": "Register a weather station",
+   "dedl:byDataEcosystem": {
+    "@id": "weather_ecosystem"
+   },
+   "BBO:has_ioSpecification": {
+    "@id": "io_register"
+   },
+   "BBO:has_flowElements": [
+    {
+     "@id": "start"
+    },
+    {
+     "@id": "get_token"
+    },
+    {
+     "@id": "create_station"
+    },
+    {
+     "@id": "gw_public"
+    },
+    {
+     "@id": "publish_station"
+    },
+    {
+     "@id": "end"
+    },
+    {
+     "@id": "f1"
+    },
+    {
+     "@id": "f2"
+    },
+    {
+     "@id": "f3"
+    },
+    {
+     "@id": "f_public"
+    },
+    {
+     "@id": "f_private"
+    },
+    {
+     "@id": "f5"
+    }
+   ]
+  },
+  {
+   "@id": "io_register",
+   "@type": "BBO:InputOutputSpecification",
+   "BBO:has_inputSet": {
+    "@id": "register_input"
+   },
+   "BBO:has_outputSet": [
+    {
+     "@id": "register_output_private"
+    },
+    {
+     "@id": "register_output_public"
+    }
+   ]
+  },
+  {
+   "@id": "register_input",
+   "@type": "BBO:InputSet",
+   "BBO:has_resourceInputRef": [
+    {
+     "@id": "client_id"
+    },
+    {
+     "@id": "station_city"
+    },
+    {
+     "@id": "make_public"
+    }
+   ],
+   "dedl:optionalInputRef": {
+    "@id": "make_public"
+   }
+  },
+  {
+   "@id": "register_output_private",
+   "@type": "BBO:OutputSet",
+   "BBO:has_resourceOutputRef": {
+    "@id": "station_id"
+   }
+  },
+  {
+   "@id": "register_output_public",
+   "@type": "BBO:OutputSet",
+   "BBO:has_resourceOutputRef": {
+    "@id": "station_id"
+   }
+  },
+  {
+   "@id": "client_id",
+   "@type": "BBO:DataResource",
+   "BBO:type": "xsd:string"
+  },
+  {
+   "@id": "station_city",
+   "@type": "BBO:DataResource",
+   "BBO:type": "xsd:string"
+  },
+  {
+   "@id": "make_public",
+   "@type": "BBO:DataResource",
+   "BBO:type": "xsd:boolean"
+  },
+  {
+   "@id": "access_token",
+   "@type": "BBO:DataResource",
+   "BBO:type": "xsd:string"
+  },
+  {
+   "@id": "station_id",
+   "@type": "BBO:DataResource",
+   "BBO:type": "xsd:string"
+  },
+  {
+   "@id": "start",
+   "@type": "BBO:StartEvent"
+  },
+  {
+   "@id": "end",
+   "@type": "BBO:EndEvent"
+  },
+  {
+   "@id": "get_token",
+   "@type": "BBO:ServiceTask",
+   "schema:name": "Get token",
+   "dedl:invokesEndpoint": {
+    "@id": "token_endpoint"
+   },
+   "dedl:mapsInput": [
+    {
+     "@id": "map_grant_type"
+    },
+    {
+     "@id": "map_client_id"
+    }
+   ],
+   "dedl:mapsOutput": {
+    "@id": "map_token_out"
+   },
+   "BBO:has_ioSpecification": {
+    "@id": "io_get_token"
+   }
+  },
+  {
+   "@id": "create_station",
+   "@type": "BBO:ServiceTask",
+   "schema:name": "Create station",
+   "dedl:invokesEndpoint": {
+    "@id": "stations_create"
+   },
+   "dedl:mapsInput": [
+    {
+     "@id": "map_create_token"
+    },
+    {
+     "@id": "map_label"
+    },
+    {
+     "@id": "map_city"
+    }
+   ],
+   "dedl:mapsOutput": {
+    "@id": "map_station_id_out"
+   },
+   "BBO:has_ioSpecification": {
+    "@id": "io_create_station"
+   }
+  },
+  {
+   "@id": "publish_station",
+   "@type": "BBO:ServiceTask",
+   "schema:name": "Publish station",
+   "dedl:invokesEndpoint": {
+    "@id": "station_publish"
+   },
+   "dedl:mapsInput": [
+    {
+     "@id": "map_publish_token"
+    },
+    {
+     "@id": "map_publish_id"
+    }
+   ],
+   "BBO:has_ioSpecification": {
+    "@id": "io_publish_station"
+   }
+  },
+  {
+   "@id": "gw_public",
+   "@type": "BBO:ExclusiveGateway",
+   "BBO:has_default": {
+    "@id": "f_private"
+   }
+  },
+  {
+   "@id": "f1",
+   "@type": "BBO:SequenceFlow",
+   "BBO:has_sourceRef": {
+    "@id": "start"
+   },
+   "BBO:has_targetRef": {
+    "@id": "get_token"
+   }
+  },
+  {
+   "@id": "f2",
+   "@type": "BBO:SequenceFlow",
+   "BBO:has_sourceRef": {
+    "@id": "get_token"
+   },
+   "BBO:has_targetRef": {
+    "@id": "create_station"
+   }
+  },
+  {
+   "@id": "f3",
+   "@type": "BBO:SequenceFlow",
+   "BBO:has_sourceRef": {
+    "@id": "create_station"
+   },
+   "BBO:has_targetRef": {
+    "@id": "gw_public"
+   }
+  },
+  {
+   "@id": "f_public",
+   "@type": "BBO:SequenceFlow",
+   "BBO:has_sourceRef": {
+    "@id": "gw_public"
+   },
+   "BBO:has_targetRef": {
+    "@id": "publish_station"
+   },
+   "BBO:has_conditionExpression": {
+    "@id": "cond_public"
+   }
+  },
+  {
+   "@id": "f_private",
+   "@type": "BBO:SequenceFlow",
+   "BBO:has_sourceRef": {
+    "@id": "gw_public"
+   },
+   "BBO:has_targetRef": {
+    "@id": "end"
+   }
+  },
+  {
+   "@id": "f5",
+   "@type": "BBO:SequenceFlow",
+   "BBO:has_sourceRef": {
+    "@id": "publish_station"
+   },
+   "BBO:has_targetRef": {
+    "@id": "end"
+   }
+  },
+  {
+   "@id": "cond_public",
+   "@type": "BBO:FormalExpression",
+   "BBO:body": "make_public = true",
+   "dedl:evaluatesDataResource": {
+    "@id": "make_public"
+   }
+  },
+  {
+   "@id": "map_grant_type",
+   "@type": "dedl:ParameterMapping",
+   "dedl:constantValue": "client_credentials",
+   "dedl:target": {
+    "@id": "prop_grant_type"
+   }
+  },
+  {
+   "@id": "map_client_id",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "client_id"
+   },
+   "dedl:target": {
+    "@id": "prop_client_id"
+   }
+  },
+  {
+   "@id": "map_token_out",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "prop_access_token"
+   },
+   "dedl:target": {
+    "@id": "access_token"
+   }
+  },
+  {
+   "@id": "map_create_token",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "access_token"
+   },
+   "dedl:target": {
+    "@id": "param_authorization"
+   }
+  },
+  {
+   "@id": "map_label",
+   "@type": "dedl:ParameterMapping",
+   "dedl:valueTemplate": "Station {station_city}",
+   "dedl:insertsDataResource": {
+    "@id": "station_city"
+   },
+   "dedl:target": {
+    "@id": "prop_label"
+   }
+  },
+  {
+   "@id": "map_city",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "station_city"
+   },
+   "dedl:target": {
+    "@id": "prop_city"
+   }
+  },
+  {
+   "@id": "map_station_id_out",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "prop_station_id"
+   },
+   "dedl:target": {
+    "@id": "station_id"
+   }
+  },
+  {
+   "@id": "map_publish_token",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "access_token"
+   },
+   "dedl:target": {
+    "@id": "param_authorization"
+   }
+  },
+  {
+   "@id": "map_publish_id",
+   "@type": "dedl:ParameterMapping",
+   "dedl:source": {
+    "@id": "station_id"
+   },
+   "dedl:target": {
+    "@id": "param_station_id"
+   }
+  },
+  {
+   "@id": "stub_process",
+   "@type": "dedl:Process",
+   "dedl:byDataEcosystem": {
+    "@id": "weather_ecosystem"
+   },
+   "schema:name": "Process without tasks"
+  },
+  {
+   "@id": "station_portal",
+   "@type": "dedl:GUI",
+   "schema:name": "Station portal",
+   "dedl:operatedBy": {
+    "@id": "operator"
+   },
+   "dedl:inDataEcosystem": {
+    "@id": "weather_ecosystem"
+   },
+   "dedl:dependsOn": [
+    {
+     "@id": "idp"
+    },
+    {
+     "@id": "station_api"
+    }
+   ]
+  },
+  {
+   "@id": "io_get_token",
+   "@type": "BBO:InputOutputSpecification",
+   "BBO:has_inputSet": {
+    "@id": "get_token_input"
+   },
+   "BBO:has_outputSet": {
+    "@id": "get_token_output"
+   }
+  },
+  {
+   "@id": "get_token_input",
+   "@type": "BBO:InputSet",
+   "BBO:has_resourceInputRef": [
+    {
+     "@id": "client_id"
+    }
+   ]
+  },
+  {
+   "@id": "get_token_output",
+   "@type": "BBO:OutputSet",
+   "BBO:has_resourceOutputRef": [
+    {
+     "@id": "access_token"
+    }
+   ]
+  },
+  {
+   "@id": "io_create_station",
+   "@type": "BBO:InputOutputSpecification",
+   "BBO:has_inputSet": {
+    "@id": "create_station_input"
+   },
+   "BBO:has_outputSet": {
+    "@id": "create_station_output"
+   }
+  },
+  {
+   "@id": "create_station_input",
+   "@type": "BBO:InputSet",
+   "BBO:has_resourceInputRef": [
+    {
+     "@id": "access_token"
+    },
+    {
+     "@id": "station_city"
+    }
+   ]
+  },
+  {
+   "@id": "create_station_output",
+   "@type": "BBO:OutputSet",
+   "BBO:has_resourceOutputRef": [
+    {
+     "@id": "station_id"
+    }
+   ]
+  },
+  {
+   "@id": "io_publish_station",
+   "@type": "BBO:InputOutputSpecification",
+   "BBO:has_inputSet": {
+    "@id": "publish_station_input"
+   },
+   "BBO:has_outputSet": {
+    "@id": "publish_station_output"
+   }
+  },
+  {
+   "@id": "publish_station_input",
+   "@type": "BBO:InputSet",
+   "BBO:has_resourceInputRef": [
+    {
+     "@id": "access_token"
+    },
+    {
+     "@id": "station_id"
+    }
+   ]
+  },
+  {
+   "@id": "publish_station_output",
+   "@type": "BBO:OutputSet"
+  }
+ ]
+}

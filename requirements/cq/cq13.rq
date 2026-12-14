@@ -1,0 +1,18 @@
+# CQ13 (Medium; UC2)
+# With which alternative results can process P end?
+# Answer: list of output sets with their data
+# Parameter: ?P is a result column; restrict it with a VALUES clause.
+# Run over dedl.ttl together with a description (subclasses via rdfs:subClassOf*).
+PREFIX dedl:   <https://w3id.org/dedl#>
+PREFIX BBO:    <https://www.irit.fr/recherches/MELODI/ontologies/BBO#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX js:     <https://www.w3.org/2019/wot/json-schema#>
+PREFIX hctl:   <https://www.w3.org/2019/wot/hypermedia#>
+
+SELECT DISTINCT ?P ?outputSet ?D WHERE {
+  ?P a/rdfs:subClassOf* dedl:Process ;
+     BBO:has_ioSpecification/BBO:has_outputSet ?outputSet .
+  OPTIONAL { ?outputSet BBO:has_resourceOutputRef ?D }
+}
+ORDER BY ?P ?outputSet ?D
